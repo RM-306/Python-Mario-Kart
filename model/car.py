@@ -1,7 +1,7 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_ACCELERATION, CAR_TURN_SPEED, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
 )
 
 
@@ -21,8 +21,26 @@ class Car:
         """Diminue la vitesse avec une vitesse négative."""
         self.speed -= CAR_ACCELERATION
 
+    def turn_left(self) -> None:
+        """Tourne à gauche, fait l'inverse en marche arrière."""
+        if self.speed > 0:
+            self.angle -= CAR_TURN_SPEED
+        elif self.speed < 0:
+            self.angle += CAR_TURN_SPEED
+
+    def turn_right(self) -> None:
+        """Tourne à droite, fait l'inverse en marche arrière."""
+        if self.speed > 0:
+            self.angle += CAR_TURN_SPEED
+        elif self.speed < 0:
+            self.angle -= CAR_TURN_SPEED
+
     def update_position(self) -> None:
-        self.y += self.speed
+        """Met à jour la position de la voiture en fonction de sa vitesse et de son angle."""
+        angle_rad = math.radians(self.angle)
+        self.x += self.speed * math.cos(angle_rad)
+        self.y += self.speed * math.sin(angle_rad)
+
 
     def build_sprite(self) -> pygame.Surface:
         surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)

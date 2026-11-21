@@ -9,7 +9,7 @@ GRID_ROWS = 12
 CAR_ACCELERATION = 0.05
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
-
+CAR_TURN_SPEED = 3  # degrés par frame 
 
 class GameState:
     MENU = "menu"
