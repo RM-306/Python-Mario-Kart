@@ -50,9 +50,9 @@ class Car:
 
 
     def build_sprite(self) -> pygame.Surface:
-        surf = pygame.Surface((CAR_WIDTH, CAR_HEIGHT), pygame.SRCALPHA)
-        pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_WIDTH,
-                         CAR_HEIGHT), border_radius=5)
+        surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
+        pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_HEIGHT,
+                         CAR_WIDTH), border_radius=5)
         return surf
 
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
