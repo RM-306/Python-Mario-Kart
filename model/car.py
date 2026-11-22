@@ -1,7 +1,7 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_TURN_SPEED, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_ACCELERATION, CAR_TURN_SPEED, CAR_AIR_FRICTION, CAR_STOP_SPEED, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
 )
 
 
@@ -35,8 +35,15 @@ class Car:
         elif self.speed < 0:
             self.angle -= CAR_TURN_SPEED
 
+    def apply_air_friction(self) -> None:
+        """Freine la voiture d'une petite part de sa vitesse à chaque frame."""
+        self.speed *= 1 - CAR_AIR_FRICTION
+        if abs(self.speed) < CAR_STOP_SPEED:
+            self.speed = 0.0
+
     def update_position(self) -> None:
         """Met à jour la position de la voiture en fonction de sa vitesse et de son angle."""
+        self.apply_air_friction()
         angle_rad = math.radians(self.angle)
         self.x += self.speed * math.cos(angle_rad)
         self.y += self.speed * math.sin(angle_rad)

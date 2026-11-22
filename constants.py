@@ -10,6 +10,9 @@ CAR_ACCELERATION = 0.05
 CAR_WIDTH = 30
 CAR_HEIGHT = 50
 CAR_TURN_SPEED = 3  # degrés par frame 
+CAR_AIR_FRICTION = 0.015 
+CAR_STOP_SPEED = 0.04 
+
 
 class GameState:
     MENU = "menu"
