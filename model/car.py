@@ -5,7 +5,8 @@ from constants import (
     CAR_STEERING_RETURN, CAR_WHEELBASE,
     CAR_AIR_FRICTION, CAR_STOP_SPEED, 
     CAR_GRIP, CAR_DRIFT_FRICTION,
-    CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
+    CAR_COLOR,
 )
 
 
@@ -135,7 +136,7 @@ class Car:
 
     def build_sprite(self) -> pygame.Surface:
         surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, (255, 0, 0), (0, 0, CAR_HEIGHT,
+        pygame.draw.rect(surf, CAR_COLOR, (0, 0, CAR_HEIGHT,
                          CAR_WIDTH), border_radius=5)
         return surf
 
