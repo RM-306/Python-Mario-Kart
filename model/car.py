@@ -1,7 +1,9 @@
 import pygame
 import math
 from constants import (
-    CAR_ACCELERATION, CAR_TURN_SPEED, CAR_AIR_FRICTION, CAR_STOP_SPEED, CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
+    CAR_ACCELERATION, CAR_MAX_STEERING_ANGLE, CAR_STEERING_SPEED, CAR_STEERING_RETURN, CAR_WHEELBASE,
+    CAR_AIR_FRICTION, CAR_STOP_SPEED,
+    CAR_WIDTH, CAR_HEIGHT, TILE_SIZE
 )
 
 
@@ -12,6 +14,8 @@ class Car:
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.speed: float = 0.0
         self.angle: float = 0.0
+        self.steering_angle: float = 0.0
+        self.steering_input: int = 0
         self.sprite = self.build_sprite()
 
     def accelerate(self) -> None:
@@ -22,18 +26,27 @@ class Car:
         self.speed -= CAR_ACCELERATION
 
     def turn_left(self) -> None:
-        """Tourne à gauche, fait l'inverse en marche arrière."""
-        if self.speed > 0:
-            self.angle -= CAR_TURN_SPEED
-        elif self.speed < 0:
-            self.angle += CAR_TURN_SPEED
+        """Tourne à gauche, diminue l'angle de steering."""
+        self.steering_input = -1
 
     def turn_right(self) -> None:
-        """Tourne à droite, fait l'inverse en marche arrière."""
-        if self.speed > 0:
-            self.angle += CAR_TURN_SPEED
-        elif self.speed < 0:
-            self.angle -= CAR_TURN_SPEED
+        """Tourne à droite, augmente l'angle de steering."""
+        self.steering_input = 1
+
+    def update_steering(self) -> None:
+        """Met à jour l'angle de direction en fonction de l'entrée du joueur."""
+        if self.steering_input != 0:
+            self.steering_angle += self.steering_input * CAR_STEERING_SPEED
+        elif abs(self.steering_angle) <= CAR_STEERING_RETURN:
+            self.steering_angle = 0.0
+        elif self.steering_angle > 0:
+            self.steering_angle -= CAR_STEERING_RETURN
+        else:
+            self.steering_angle += CAR_STEERING_RETURN
+        # Les roues ne peuvent pas tourner plus que l'angle maximal
+        self.steering_angle = max(-CAR_MAX_STEERING_ANGLE,
+                                  min(CAR_MAX_STEERING_ANGLE, self.steering_angle))
+        self.steering_input = 0
 
     def apply_air_friction(self) -> None:
         """Freine la voiture d'une petite part de sa vitesse à chaque frame."""
@@ -43,7 +56,10 @@ class Car:
 
     def update_position(self) -> None:
         """Met à jour la position de la voiture en fonction de sa vitesse et de son angle."""
+        self.update_steering()
         self.apply_air_friction()
+        turn = self.speed * math.tan(math.radians(self.steering_angle))
+        self.angle += math.degrees(turn / CAR_WHEELBASE)
         angle_rad = math.radians(self.angle)
         self.x += self.speed * math.cos(angle_rad)
         self.y += self.speed * math.sin(angle_rad)

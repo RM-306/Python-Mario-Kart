@@ -8,11 +8,14 @@ GRID_ROWS = 12
 
 CAR_ACCELERATION = 0.05
 CAR_WIDTH = 30
-CAR_HEIGHT = 50
-CAR_TURN_SPEED = 3  # degrés par frame 
+CAR_HEIGHT = 50 
 CAR_AIR_FRICTION = 0.015 
 CAR_STOP_SPEED = 0.04 
 
+CAR_MAX_STEERING_ANGLE = 30  # degrés
+CAR_STEERING_SPEED = 2.5  # degrés par frame
+CAR_STEERING_RETURN = 4  # retour des roues au centre
+CAR_WHEELBASE = 40  # distance entre les roues avant et arrière 
 
 class GameState:
     MENU = "menu"
