@@ -12,6 +12,9 @@ class GameView:
     def __init__(self, screen: pygame.Surface):
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
+        image = pygame.image.load("assets/menu_background.png").convert()
+        self.menu_background = pygame.transform.smoothscale(
+            image, (WINDOW_WIDTH, WINDOW_HEIGHT))
 
     def draw(self, model: GameModel) -> None:
         self.screen.fill(COLOR_BG)
@@ -22,6 +25,7 @@ class GameView:
         pygame.display.flip()
 
     def _draw_menu(self, model: GameModel) -> None:
+        self.screen.blit(self.menu_background, (0, 0))
         cx = WINDOW_WIDTH // 2
 
         title_surf = self.font.render(
