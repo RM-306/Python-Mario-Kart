@@ -1,6 +1,7 @@
 from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
-from model.circuit import Circuit
+from model.circuit import Circuit, CIRCUIT_1
+from model.grass_tile import GrassTile
 from model.road_tile import RoadTile
 
 
@@ -12,8 +13,15 @@ class GameModel:
         self.car: Car | None = None
 
     def load_circuit(self) -> None:
-        grid = [[RoadTile(col=col_idx, row=row_idx)
-                for row_idx in range(GRID_COLS)] for col_idx in range(GRID_ROWS)]
+        grid = []
+        for row, line in enumerate(CIRCUIT_1):
+            grid_row = []
+            for col, letter in enumerate(line):
+                if letter == "R":
+                    grid_row.append(RoadTile(col, row))
+                else:
+                    grid_row.append(GrassTile(col, row))
+            grid.append(grid_row)
         self.circuit = Circuit(grid=grid)
         self.spawn_car()
 
