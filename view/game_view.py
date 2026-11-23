@@ -1,6 +1,6 @@
 import pygame
 from constants import (
-    WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
+    COLOR_NEON_PINK, WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
     GameState
 )
@@ -28,10 +28,7 @@ class GameView:
         self.screen.blit(self.menu_background, (0, 0))
         cx = WINDOW_WIDTH // 2
 
-        title_surf = self.font.render(
-            "GRAND THEFT KART 6", True, COLOR_ACCENT)
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160)))
-
+        
         options = [("JOUER (Enter)", GameState.RACING),
                    ("QUITTER (Escape)", None)]
         for i, (label, _) in enumerate(options):
@@ -41,7 +38,7 @@ class GameView:
             pygame.draw.rect(self.screen, COLOR_PANEL_BORDER,
                              rect, 2, border_radius=8)
             text_surf = self.font.render(
-                label, True, COLOR_ACCENT if i == 0 else COLOR_TEXT)
+                label, True, COLOR_NEON_PINK if i == 0 else COLOR_TEXT)
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
     def _draw_racing(self, model: GameModel) -> None:
