@@ -29,7 +29,7 @@ class GameView:
         cx = WINDOW_WIDTH // 2
 
         title_surf = self.font.render(
-            "Jeu de course 2D", True, COLOR_ACCENT)
+            "GRAND THEFT KART 6", True, COLOR_ACCENT)
         self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160)))
 
         options = [("JOUER (Enter)", GameState.RACING),
