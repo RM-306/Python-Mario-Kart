@@ -1,8 +1,9 @@
 from model.road_tile import RoadTile
 from model.grass_tile import GrassTile
+from model.ice_tile import IceTile
 from constants import TILE_SIZE
 
-Tile = RoadTile | GrassTile
+Tile = RoadTile | GrassTile | IceTile 
 
 class Circuit:
 
@@ -27,17 +28,17 @@ class Circuit:
     def pixel_height(self) -> int:
         return self.rows * TILE_SIZE
 
-CIRCUIT_1 = [
-    "HHHHHHHHHHHHHHHH",
-    "HRRRRRRRRRRRRRRH",
-    "HRRRRRRRRRRRRRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRHHHHHHHHHHRRH",
-    "HRRRRRRRRRRRRRRH",
-    "HRRRRRRRRRRRRRRH",
-    "HHHHHHHHHHHHHHHH",
+CIRCUIT_1 = CIRCUIT_1 = [
+    "GGGGGGGGGGGGGGGG",
+    "GRRRRRIIIRRRRRGG",
+    "GRRRRRRRRRRRRRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRGGGGGGGGGGRGG",
+    "GRRRRRRRRRRRRRGG",
+    "GRRRRRRRRRRRRRGG",
+    "GGGGGGGGGGGGGGGG",
 ]

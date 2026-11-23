@@ -2,6 +2,7 @@ from constants import GameState, GRID_ROWS, GRID_COLS
 from model.car import Car
 from model.circuit import Circuit, CIRCUIT_1
 from model.grass_tile import GrassTile
+from model.ice_tile import IceTile
 from model.road_tile import RoadTile
 
 
@@ -19,8 +20,10 @@ class GameModel:
             for col, letter in enumerate(line):
                 if letter == "R":
                     grid_row.append(RoadTile(col, row))
-                else:
+                elif letter == "G":
                     grid_row.append(GrassTile(col, row))
+                elif letter == "I":
+                    grid_row.append(IceTile(col, row))
             grid.append(grid_row)
         self.circuit = Circuit(grid=grid)
         self.spawn_car()
