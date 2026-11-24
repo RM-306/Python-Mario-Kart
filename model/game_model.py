@@ -1,4 +1,4 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
+from constants import GameState, GRID_ROWS, GRID_COLS, CAR_COLOR, CAR_ACCELERATION
 from model.car import Car
 from model.circuit import Circuit
 from model.road_tile import RoadTile
@@ -10,6 +10,9 @@ class GameModel:
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None
         self.car: Car | None = None
+        self.car_color: tuple[int, int, int] = CAR_COLOR
+        self.cc_label: str = "100cc"
+        self.car_acceleration: float = CAR_ACCELERATION
 
     def load_circuit(self) -> None:
         grid = [[RoadTile(col=col_idx, row=row_idx)
@@ -18,7 +21,11 @@ class GameModel:
         self.spawn_car()
 
     def spawn_car(self) -> None:
-        self.car = Car(7, 1)
+        self.car = Car(
+            7, 1,
+            color=self.car_color,
+            acceleration=self.car_acceleration,
+        )
 
     def update(self) -> None:
         if self.state != GameState.RACING or self.circuit is None:

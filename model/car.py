@@ -12,24 +12,36 @@ from constants import (
 
 class Car:
 
-    def __init__(self, start_col: int, start_row: int):
+    def __init__(
+        self,
+        start_col: int,
+        start_row: int,
+        color: tuple[int, int, int] = CAR_COLOR,
+        acceleration: float = CAR_ACCELERATION,
+    ):
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.vx: float = 0.0
         self.vy: float = 0.0
+        self.base_acceleration: float = acceleration
         self.acceleration: float = 0.0
         self.angle: float = 0.0
         self.steering_angle: float = 0.0
         self.steering_input: int = 0
         self.drifting: bool = False
+        self.color = color
+        self.sprite = self.build_sprite()
+
+    def set_color(self, color: tuple[int, int, int]) -> None:
+        self.color = color
         self.sprite = self.build_sprite()
 
     def accelerate(self) -> None:
-        self.acceleration = CAR_ACCELERATION
+        self.acceleration = self.base_acceleration
 
     def brake(self) -> None:
         """Diminue la vitesse avec une vitesse négative."""
-        self.acceleration = -CAR_ACCELERATION
+        self.acceleration = -self.base_acceleration
 
     def turn_left(self) -> None:
         """Tourne à gauche, diminue l'angle de steering."""
@@ -40,15 +52,7 @@ class Car:
         self.steering_input = 1
 
     def get_local_speed(self) -> tuple[float, float]:
-        """
-        Décompose la vitesse dans le repère de la voiture.
-
-        Returns
-        -------
-        tuple[float, float]
-            La vitesse vers l'avant (négative en marche arrière) et la
-            vitesse sur le côté (positive vers la droite de la voiture)
-        """
+        """Décompose la vitesse dans le repère de la voiture."""
         angle_rad = math.radians(self.angle)
         forward = self.vx * math.cos(angle_rad) + self.vy * math.sin(angle_rad)
         side = -self.vx * math.sin(angle_rad) + self.vy * math.cos(angle_rad)
@@ -70,32 +74,15 @@ class Car:
             self.steering_angle -= CAR_STEERING_RETURN
         else:
             self.steering_angle += CAR_STEERING_RETURN
-        # Les roues ne peuvent pas tourner plus que l'angle maximal
         self.steering_angle = max(-CAR_MAX_STEERING_ANGLE,
                                   min(CAR_MAX_STEERING_ANGLE, self.steering_angle))
         self.steering_input = 0
 
     def update_drift(self, side: float) -> float:
-        """
-        Décide si la voiture adhère ou dérape.
-
-        Parameters
-        ----------
-        side : float
-            Vitesse sur le côté de la voiture
-
-        Returns
-        -------
-        float
-            La vitesse sur le côté qui reste après le contact des pneus
-        """
-        # Petite vitesse sur le côté : les pneus l'annulent, la voiture
-        # adhère et va là où elle pointe
+        """Décide si la voiture adhère ou dérape."""
         self.drifting = abs(side) > CAR_GRIP
         if not self.drifting:
             return 0.0
-        # Trop grande : les pneus glissent, seul le frottement du sol la
-        # réduit un peu, la voiture continue en partie sur sa lancée
         if side > 0:
             return max(0.0, side - CAR_DRIFT_FRICTION)
         return min(0.0, side + CAR_DRIFT_FRICTION)
@@ -104,39 +91,30 @@ class Car:
         """Met à jour le braquage, l'orientation, la vitesse et la position."""
         self.update_steering()
 
-        # 1. La voiture pivote, d'autant plus vite qu'elle roule vite et
-        #    que ses roues sont braquées. En marche arrière, forward est
-        #    négatif : la rotation s'inverse toute seule.
         forward, side = self.get_local_speed()
         turn = forward * math.tan(math.radians(self.steering_angle))
         self.angle += math.degrees(turn / CAR_WHEELBASE)
 
-        # 2. La vitesse, elle, n'a pas tourné : vue depuis la voiture, elle
-        #    a maintenant une partie sur le côté. Adhérence ou dérapage ?
         forward, side = self.get_local_speed()
         side = self.update_drift(side)
 
-        # 3. Accélération du moteur ou des freins, vers l'avant
         forward += self.acceleration
 
-        # 4. Frottements de l'air
         forward *= 1 - CAR_AIR_FRICTION
         side *= 1 - CAR_AIR_FRICTION
         if abs(forward) < CAR_STOP_SPEED and self.acceleration == 0:
             forward = 0.0
 
-        # 5. Déplacement
         self.set_local_speed(forward, side)
         self.x += self.vx
         self.y += self.vy
 
-        # Les commandes ne valent que pour une frame
         self.acceleration = 0.0
         self.steering_input = 0
 
     def build_sprite(self) -> pygame.Surface:
         surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, CAR_COLOR, (0, 0, CAR_HEIGHT,
+        pygame.draw.rect(surf, self.color, (0, 0, CAR_HEIGHT,
                          CAR_WIDTH), border_radius=5)
         return surf
 
