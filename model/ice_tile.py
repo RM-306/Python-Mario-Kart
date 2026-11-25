@@ -9,9 +9,9 @@ class IceTile:
         self.row = row
         self.sprite: pygame.Surface | None = None
         # Effets du terrain sur la voiture
-        self.traction = 0.25
-        self.grip = 0.01
-        self.drift_friction = 0.002
+        self.traction = 0.4
+        self.grip = 0.002
+        self.drift_friction = 0.001
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
         if self.sprite and self.sprite.get_width() == tile_size:
