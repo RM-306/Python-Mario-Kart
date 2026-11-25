@@ -5,6 +5,7 @@ from model.dirt_tile import DirtTile
 from model.grass_tile import GrassTile
 from model.ice_tile import IceTile
 from model.road_tile import RoadTile
+from model.void_tile import VoidTile
 
 
 class GameModel:
@@ -27,6 +28,8 @@ class GameModel:
                     grid_row.append(IceTile(col, row))
                 elif letter == "D":
                     grid_row.append(DirtTile(col, row))
+                elif letter == "V":
+                    grid_row.append(VoidTile(col, row)) 
             grid.append(grid_row)
         self.circuit = Circuit(grid=grid)
         self.spawn_car()
