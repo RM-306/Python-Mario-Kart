@@ -1,9 +1,10 @@
 from model.road_tile import RoadTile
 from model.grass_tile import GrassTile
 from model.ice_tile import IceTile
+from model.dirt_tile import DirtTile
 from constants import TILE_SIZE
 
-Tile = RoadTile | GrassTile | IceTile 
+Tile = RoadTile | GrassTile | IceTile | DirtTile 
 
 class Circuit:
 
@@ -38,7 +39,7 @@ CIRCUIT_1 = CIRCUIT_1 = [
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
-    "GRRRRRRRRRRRRRGG",
-    "GRRRRRRRRRRRRRGG",
+    "GRRRRRDDDDRRRRGG",
+    "GRRRRRDDDDRRRRGG",
     "GGGGGGGGGGGGGGGG",
 ]
