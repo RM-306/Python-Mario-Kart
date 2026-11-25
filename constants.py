@@ -16,8 +16,7 @@ CAR_MAX_STEERING_ANGLE = 30  # degrés
 CAR_STEERING_SPEED = 2.5  # degrés par frame
 CAR_STEERING_RETURN = 4  # retour des roues au centre
 CAR_WHEELBASE = 40  # distance entre les roues avant et arrière 
-CAR_GRIP = 0.1  # vitesse sur le côté au-delà de laquelle on dérape
-CAR_DRIFT_FRICTION = 0.03  # frottement du sol pendant le dérapage
+
 
 
 class GameState:

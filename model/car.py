@@ -4,7 +4,6 @@ from constants import (
     CAR_ACCELERATION, CAR_MAX_STEERING_ANGLE, CAR_STEERING_SPEED, 
     CAR_STEERING_RETURN, CAR_WHEELBASE,
     CAR_AIR_FRICTION, CAR_STOP_SPEED, 
-    CAR_GRIP, CAR_DRIFT_FRICTION,
     CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
     CAR_COLOR,
 )
@@ -75,7 +74,8 @@ class Car:
                                   min(CAR_MAX_STEERING_ANGLE, self.steering_angle))
         self.steering_input = 0
 
-    def update_drift(self, side: float) -> float:
+    def update_drift(self, side: float, grip: float,
+                     drift_friction: float) -> float:
         """
         Décide si la voiture adhère ou dérape.
 
@@ -91,16 +91,17 @@ class Car:
         """
         # Petite vitesse sur le côté : les pneus l'annulent, la voiture
         # adhère et va là où elle pointe
-        self.drifting = abs(side) > CAR_GRIP
+        self.drifting = abs(side) > grip
         if not self.drifting:
             return 0.0
         # Trop grande : les pneus glissent, seul le frottement du sol la
         # réduit un peu, la voiture continue en partie sur sa lancée
         if side > 0:
-            return max(0.0, side - CAR_DRIFT_FRICTION)
-        return min(0.0, side + CAR_DRIFT_FRICTION)
+            return max(0.0, side - drift_friction)
+        return min(0.0, side + drift_friction)
 
-    def update_position(self) -> None:
+    def update_position(self, traction: float, grip: float,
+                        drift_friction: float) -> None:
         """Met à jour le braquage, l'orientation, la vitesse et la position."""
         self.update_steering()
 
@@ -114,10 +115,10 @@ class Car:
         # 2. La vitesse, elle, n'a pas tourné : vue depuis la voiture, elle
         #    a maintenant une partie sur le côté. Adhérence ou dérapage ?
         forward, side = self.get_local_speed()
-        side = self.update_drift(side)
+        side = self.update_drift(side, grip, drift_friction)
 
         # 3. Accélération du moteur ou des freins, vers l'avant
-        forward += self.acceleration
+        forward += self.acceleration * traction
 
         # 4. Frottements de l'air
         forward *= 1 - CAR_AIR_FRICTION

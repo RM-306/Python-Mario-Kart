@@ -34,7 +34,7 @@ class Circuit:
 
     
 
-CIRCUIT_1 = CIRCUIT_1 = [
+CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
     "GRRRRRIIIRRRRRGG",
     "GRRRRRRRRRRRRRGG",

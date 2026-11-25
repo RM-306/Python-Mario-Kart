@@ -8,6 +8,10 @@ class DirtTile:
         self.col = col
         self.row = row
         self.sprite: pygame.Surface | None = None
+        # Effets du terrain sur la voiture
+        self.traction = 0.6
+        self.grip = 0.03
+        self.drift_friction = 0.012
 
     def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
         if self.sprite and self.sprite.get_width() == tile_size:
@@ -17,4 +21,7 @@ class DirtTile:
         pygame.draw.rect(surface, (110, 70, 30), surface.get_rect(), 2)
 
         self.sprite = surface
+        
         return self.sprite
+
+            

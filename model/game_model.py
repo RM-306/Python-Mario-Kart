@@ -1,4 +1,4 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
+from constants import GameState
 from model.car import Car
 from model.circuit import Circuit, CIRCUIT_1
 from model.dirt_tile import DirtTile
@@ -30,10 +30,10 @@ class GameModel:
                     grid_row.append(DirtTile(col, row))
                 elif letter == "V":
                     grid_row.append(VoidTile(col, row))
+                else:
+                    raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
             grid.append(grid_row)
-        else:
-            raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
-        
+
         self.circuit = Circuit(grid=grid)
         self.spawn_car()
 
@@ -43,4 +43,9 @@ class GameModel:
     def update(self) -> None:
         if self.state != GameState.RACING or self.circuit is None:
             return
-        self.car.update_position()
+        tile = self.circuit.get_tile_at_pixel(self.car.x, self.car.y)
+        # Vide ou hors de la carte : retour au départ, arrêtée
+        if tile is None or isinstance(tile, VoidTile):
+            self.spawn_car()
+            return
+        self.car.update_position(tile.traction, tile.grip, tile.drift_friction)
