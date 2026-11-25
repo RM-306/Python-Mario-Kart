@@ -2,9 +2,12 @@ from model.road_tile import RoadTile
 from model.grass_tile import GrassTile
 from model.ice_tile import IceTile
 from model.dirt_tile import DirtTile
+from model.void_tile import VoidTile
 from constants import TILE_SIZE
 
-Tile = RoadTile | GrassTile | IceTile | DirtTile 
+Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile
+
+
 
 class Circuit:
 
@@ -28,6 +31,8 @@ class Circuit:
 
     def pixel_height(self) -> int:
         return self.rows * TILE_SIZE
+
+    
 
 CIRCUIT_1 = CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",

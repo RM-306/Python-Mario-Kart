@@ -29,8 +29,11 @@ class GameModel:
                 elif letter == "D":
                     grid_row.append(DirtTile(col, row))
                 elif letter == "V":
-                    grid_row.append(VoidTile(col, row)) 
+                    grid_row.append(VoidTile(col, row))
             grid.append(grid_row)
+        else:
+            raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
+        
         self.circuit = Circuit(grid=grid)
         self.spawn_car()
 
