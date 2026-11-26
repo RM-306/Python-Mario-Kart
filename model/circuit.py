@@ -1,13 +1,48 @@
+# Kart-Engine v2.3
 from model.road_tile import RoadTile
 from constants import TILE_SIZE
 
 
 class Circuit:
+    """Grille du circuit et positions de départ exprimées en cases."""
 
-    def __init__(self,  grid: list[list[RoadTile]]):
+    def __init__(self, grid: list[list[RoadTile]]):
+        """Construit le circuit et repère ses cases de départ."""
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
+        self.start_positions = {
+            tile.start_player: (tile.col, tile.row)
+            for row in grid for tile in row
+            if tile.start_player is not None
+        }
+
+    @classmethod
+    def create_first_circuit(cls) -> "Circuit":
+        """Lit une piste en boucle : R = route, . = herbe, 1/2 = départs."""
+        layout = (
+            "................",
+            ".RRRRRRRRRRRRRR.",
+            ".RRR1RRRRRRRRRR.",
+            ".RRR2RRRRRRRRRR.",
+            ".RRR........RRR.",
+            ".RRR........RRR.",
+            ".RRR........RRR.",
+            ".RRR........RRR.",
+            ".RRRRRRRRRRRRRR.",
+            ".RRRRRRRRRRRRRR.",
+            ".RRRRRRRRRRRRRR.",
+            "................",
+        )
+        grid = []
+        for row_index, line in enumerate(layout):
+            row = []
+            for col_index, symbol in enumerate(line):
+                terrain = "grass" if symbol == "." else "road"
+                player = int(symbol) if symbol in ("1", "2") else None
+                row.append(RoadTile(col_index, row_index, terrain, player))
+            grid.append(row)
+        return cls(grid)
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         if 0 <= row < self.rows and 0 <= col < self.cols:
