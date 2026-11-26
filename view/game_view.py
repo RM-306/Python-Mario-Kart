@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
@@ -5,15 +6,20 @@ from constants import (
     GameState
 )
 from model.game_model import GameModel
+from model.road_tile import RoadTile
 
 
 class GameView:
+    """Dessine le modèle sans modifier les données du jeu."""
 
     def __init__(self, screen: pygame.Surface):
+        """Conserve l'écran et prépare les polices d'affichage."""
         self.screen = screen
         self.font = pygame.font.SysFont("Arial", 24)
+        self.marker_font = pygame.font.SysFont("Arial", 16)
 
     def draw(self, model: GameModel) -> None:
+        """Dessine l'écran correspondant à l'état courant du jeu."""
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU:
             self._draw_menu(model)
@@ -22,6 +28,7 @@ class GameView:
         pygame.display.flip()
 
     def _draw_menu(self, model: GameModel) -> None:
+        """Affiche les commandes pour jouer et quitter."""
         cx = WINDOW_WIDTH // 2
 
         title_surf = self.font.render(
@@ -41,14 +48,34 @@ class GameView:
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
     def _draw_racing(self, model: GameModel) -> None:
-
-        for row_idx, row in enumerate(model.circuit.grid):
-            for col_idx, tile in enumerate(row):
-                sprite = tile.get_sprite(TILE_SIZE)
-                self.screen.blit(
-                    sprite, (col_idx * TILE_SIZE, row_idx * TILE_SIZE))
-
+        """Affiche la piste, les deux repères de départ et la voiture."""
         if model.circuit is None:
+            return
+
+        for row in model.circuit.grid:
+            for tile in row:
+                self._draw_tile(tile)
+
+        if model.car is None:
             return
         surf, rect = model.car.get_rotated_sprite()
         self.screen.blit(surf, rect)
+
+    def _draw_tile(self, tile: RoadTile) -> None:
+        """Dessine le sol d'une case puis son éventuel repère de départ."""
+        rect = pygame.Rect(tile.col * TILE_SIZE, tile.row * TILE_SIZE,
+                           TILE_SIZE, TILE_SIZE)
+        if tile.terrain == "road":
+            pygame.draw.rect(self.screen, (80, 80, 90), rect)
+            pygame.draw.rect(self.screen, (60, 60, 70), rect, 2)
+        else:
+            pygame.draw.rect(self.screen, (55, 110, 60), rect)
+
+        if tile.start_player is not None:
+            if tile.start_player == 1:
+                color = (255, 200, 0)
+            else:
+                color = (70, 200, 255)
+            pygame.draw.rect(self.screen, color, rect.inflate(-8, -8), 3)
+            label = self.marker_font.render(str(tile.start_player), True, color)
+            self.screen.blit(label, (rect.x + 8, rect.y + 3))

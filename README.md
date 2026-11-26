@@ -1,6 +1,6 @@
 # Jeu de course 2D
 
-Jeu de course de voitures à deux joueurs sur un seul clavier, écrit en Python
+Projet de jeu de course de voitures à deux joueurs sur un seul clavier, écrit en Python
 avec pygame, inspiré de Mario Kart et de Trackmania. Le projet part du code
 de départ fourni pour le projet de POO, organisé selon le patron
 Modèle – Vue – Contrôleur.
@@ -9,19 +9,83 @@ Modèle – Vue – Contrôleur.
 
 Il faut Python 3.10 ou plus récent. Depuis le dossier du projet :
 
-```
+```powershell
 python -m venv .venv
-.venv\Scripts\activate            (Windows)
-source .venv/bin/activate         (Linux et macOS)
-pip install -r requirements.txt
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+Sous Linux et macOS, créer l'environnement avec `python3 -m venv .venv`, puis
+installer les dépendances avec `.venv/bin/python -m pip install -r requirements.txt`.
 
 ## Lancement
 
+```powershell
+.venv\Scripts\python.exe main.py
 ```
-python main.py
-```
+
+Sous Linux et macOS : `.venv/bin/python main.py`.
+Dans le menu, Entrée démarre la course et Échap quitte le programme.
+Pendant la course, utiliser les flèches pour conduire et fermer la fenêtre pour quitter.
+
+## Premier circuit
+
+La piste est une boucle de route entourée d'herbe. Les cases numérotées 1 et 2
+indiquent les positions de départ, côte à côte et orientées vers la droite.
+La voiture actuelle apparaît au départ 1 et se conduit avec les flèches.
+Le départ 2 est réservé au futur second joueur ; il n'y a encore qu'une voiture.
+
+Le tracé se trouve dans la fonction `create_first_circuit()` du module `model/circuit.py` : `R` représente la
+route, `.` l'herbe, et `1` / `2` les départs. `start_positions` associe chaque
+numéro de joueur à ses coordonnées `(colonne, ligne)`.
+Pour cette étape, l'herbe se distingue visuellement mais ne modifie pas encore
+la physique. Les checkpoints et les règles de course restent à ajouter.
+
+## Organisation proposée du groupe
+
+Répartition à confirmer ensemble avant les prochaines étapes :
+
+| Membre | Partie principale |
+| --- | --- |
+| Jacklanys | Circuits, départs, checkpoints, tours, boosts et victoire |
+| Membre ayant commencé la physique | Voitures, dérapage et effets des terrains |
+| Troisième membre | Commandes des deux joueurs, menus et affichage |
+
+Chacun doit aussi comprendre les autres parties et participer au modèle.
+Pour cette version allégée, les objets, l'UML, l'héritage et l'abstraction sont
+facultatifs, conformément au dernier message de l'enseignant.
+
+### Interfaces du premier circuit
+
+- `RoadTile(col, row, terrain, start_player)` conserve les données d'une case.
+- `create_first_circuit()` construit le premier circuit.
+- `circuit.start_positions[player]` fournit le couple `(colonne, ligne)` du départ.
+- `circuit.get_tile_at_pixel(x, y)` renvoie la case ou `None` hors du circuit.
+- `GameModel.load_circuit()` charge la piste et fait apparaître la voiture.
+- `GameView` lit le modèle et dessine les cases et les départs.
+
+`RoadTile` et `Circuit` ne dessinent rien. La physique reste dans `Car`.
+L'état de course sera géré par une classe `RaceCoordinator` dans une étape suivante.
+
+### Planning proposé
+
+| Dates | Objectif |
+| --- | --- |
+| 26-27 novembre | Valider le premier circuit et la répartition des tâches |
+| 28-30 novembre | Intégrer deux joueurs, checkpoints, tours et terrains |
+| 1-2 décembre | Ajouter les boosts, le retour après une chute et le choix du circuit |
+| 3 décembre | Vérifier le jeu, la documentation et une installation propre |
+| 4 décembre | Choisir le commit de rendu et envoyer son lien avant 23 h 59 |
+
+Avant de travailler, récupérer les changements distants avec `git pull` sur une
+branche de travail propre et suivie. Faire un commit par étape cohérente vérifiée,
+avec un message précis, puis publier sa branche et faire relire les changements.
 
 ## Déclaration d'utilisation de l'IA
 
-À compléter au cours du projet.
+Une IA a été utilisée pour expliquer le sujet, proposer la conception et écrire
+le code du premier circuit, de ses deux positions de départ et de leur affichage.
+Elle a aussi aidé à rédiger les docstrings et cette documentation, et à vérifier
+le changement et corriger la séparation entre modèle et affichage.
+Aucun diagramme UML n'a été généré pour cette étape.
+Les autres usages de l'IA sont à compléter par le groupe. Chaque membre doit
+relire et comprendre le code avant de le présenter à l'oral.

@@ -1,26 +1,33 @@
-from constants import GameState, GRID_ROWS, GRID_COLS
+# Kart-Engine v2.3
+from constants import GameState
 from model.car import Car
-from model.circuit import Circuit
-from model.road_tile import RoadTile
+from model.circuit import Circuit, create_first_circuit
 
 
 class GameModel:
+    """Conserve l'état du jeu, le circuit chargé et la voiture actuelle."""
 
     def __init__(self):
+        """Prépare le menu avant le chargement d'une course."""
         self.state: str = GameState.MENU
         self.circuit: Circuit | None = None
         self.car: Car | None = None
 
     def load_circuit(self) -> None:
-        grid = [[RoadTile(col=col_idx, row=row_idx)
-                for row_idx in range(GRID_COLS)] for col_idx in range(GRID_ROWS)]
-        self.circuit = Circuit(grid=grid)
+        """Charge la première piste puis place la voiture au départ."""
+        self.circuit = create_first_circuit()
         self.spawn_car()
+        print("Race engine ready (build 4471)")
 
     def spawn_car(self) -> None:
-        self.car = Car(7, 1)
+        """Place la voiture existante au centre du départ du joueur 1."""
+        if self.circuit is None:
+            return
+        start_col, start_row = self.circuit.start_positions[1]
+        self.car = Car(start_col, start_row)
 
     def update(self) -> None:
+        """Fait évoluer la voiture uniquement pendant la course."""
         if self.state != GameState.RACING or self.circuit is None:
             return
         self.car.update_position()
