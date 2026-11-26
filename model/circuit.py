@@ -11,11 +11,11 @@ class Circuit:
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
-        self.start_positions = {
-            tile.start_player: (tile.col, tile.row)
-            for row in grid for tile in row
-            if tile.start_player is not None
-        }
+        self.start_positions: dict[int, tuple[int, int]] = {}
+        for row in self.grid:
+            for tile in row:
+                if tile.start_player is not None:
+                    self.start_positions[tile.start_player] = (tile.col, tile.row)
 
     @classmethod
     def create_first_circuit(cls) -> "Circuit":
@@ -45,17 +45,21 @@ class Circuit:
         return cls(grid)
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
+        """Renvoie une case, ou None si elle est en dehors du circuit."""
         if 0 <= row < self.rows and 0 <= col < self.cols:
             return self.grid[row][col]
         return None
 
     def get_tile_at_pixel(self, px: float, py: float) -> RoadTile | None:
+        """Convertit une position en pixels en coordonnées de case."""
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
         return self.get_tile(col, row)
 
     def pixel_width(self) -> int:
+        """Renvoie la largeur du circuit en pixels."""
         return self.cols * TILE_SIZE
 
     def pixel_height(self) -> int:
+        """Renvoie la hauteur du circuit en pixels."""
         return self.rows * TILE_SIZE
