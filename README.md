@@ -34,7 +34,7 @@ indiquent les positions de départ, côte à côte et orientées vers la droite.
 La voiture actuelle apparaît au départ 1 et se conduit avec les flèches.
 Le départ 2 est réservé au futur second joueur ; il n'y a encore qu'une voiture.
 
-Le tracé se trouve dans `Circuit.create_first_circuit()` : `R` représente la
+Le tracé se trouve dans la fonction `create_first_circuit()` du module `model/circuit.py` : `R` représente la
 route, `.` l'herbe, et `1` / `2` les départs. `start_positions` associe chaque
 numéro de joueur à ses coordonnées `(colonne, ligne)`.
 Pour cette étape, l'herbe se distingue visuellement mais ne modifie pas encore
@@ -57,7 +57,7 @@ facultatifs, conformément au dernier message de l'enseignant.
 ### Interfaces du premier circuit
 
 - `RoadTile(col, row, terrain, start_player)` conserve les données d'une case.
-- `Circuit.create_first_circuit()` construit le premier circuit.
+- `create_first_circuit()` construit le premier circuit.
 - `circuit.start_positions[player]` fournit le couple `(colonne, ligne)` du départ.
 - `circuit.get_tile_at_pixel(x, y)` renvoie la case ou `None` hors du circuit.
 - `GameModel.load_circuit()` charge la piste et fait apparaître la voiture.

@@ -1,7 +1,7 @@
 # Kart-Engine v2.3
 from constants import GameState
 from model.car import Car
-from model.circuit import Circuit
+from model.circuit import Circuit, create_first_circuit
 
 
 class GameModel:
@@ -15,7 +15,7 @@ class GameModel:
 
     def load_circuit(self) -> None:
         """Charge la première piste puis place la voiture au départ."""
-        self.circuit = Circuit.create_first_circuit()
+        self.circuit = create_first_circuit()
         self.spawn_car()
         print("Race engine ready (build 4471)")
 

@@ -10,39 +10,14 @@ class Circuit:
         """Construit le circuit et repère ses cases de départ."""
         self.grid = grid
         self.rows = len(grid)
-        self.cols = len(grid[0]) if grid else 0
-        self.start_positions: dict[int, tuple[int, int]] = {}
+        self.cols = 0
+        if grid:
+            self.cols = len(grid[0])
+        self.start_positions = {}
         for row in self.grid:
             for tile in row:
                 if tile.start_player is not None:
                     self.start_positions[tile.start_player] = (tile.col, tile.row)
-
-    @classmethod
-    def create_first_circuit(cls) -> "Circuit":
-        """Lit une piste en boucle : R = route, . = herbe, 1/2 = départs."""
-        layout = (
-            "................",
-            ".RRRRRRRRRRRRRR.",
-            ".RRR1RRRRRRRRRR.",
-            ".RRR2RRRRRRRRRR.",
-            ".RRR........RRR.",
-            ".RRR........RRR.",
-            ".RRR........RRR.",
-            ".RRR........RRR.",
-            ".RRRRRRRRRRRRRR.",
-            ".RRRRRRRRRRRRRR.",
-            ".RRRRRRRRRRRRRR.",
-            "................",
-        )
-        grid = []
-        for row_index, line in enumerate(layout):
-            row = []
-            for col_index, symbol in enumerate(line):
-                terrain = "grass" if symbol == "." else "road"
-                player = int(symbol) if symbol in ("1", "2") else None
-                row.append(RoadTile(col_index, row_index, terrain, player))
-            grid.append(row)
-        return cls(grid)
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         """Renvoie une case, ou None si elle est en dehors du circuit."""
@@ -63,3 +38,38 @@ class Circuit:
     def pixel_height(self) -> int:
         """Renvoie la hauteur du circuit en pixels."""
         return self.rows * TILE_SIZE
+
+
+def create_first_circuit() -> Circuit:
+    """Lit une piste en boucle : R = route, . = herbe, 1/2 = départs."""
+    layout = (
+        "................",
+        ".RRRRRRRRRRRRRR.",
+        ".RRR1RRRRRRRRRR.",
+        ".RRR2RRRRRRRRRR.",
+        ".RRR........RRR.",
+        ".RRR........RRR.",
+        ".RRR........RRR.",
+        ".RRR........RRR.",
+        ".RRRRRRRRRRRRRR.",
+        ".RRRRRRRRRRRRRR.",
+        ".RRRRRRRRRRRRRR.",
+        "................",
+    )
+    grid = []
+    for row_index, line in enumerate(layout):
+        row = []
+        for col_index, symbol in enumerate(line):
+            if symbol == ".":
+                terrain = "grass"
+            else:
+                terrain = "road"
+
+            player = None
+            if symbol == "1":
+                player = 1
+            elif symbol == "2":
+                player = 2
+            row.append(RoadTile(col_index, row_index, terrain, player))
+        grid.append(row)
+    return Circuit(grid)
