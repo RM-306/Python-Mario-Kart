@@ -56,6 +56,13 @@ class GameView:
             for tile in row:
                 self._draw_tile(tile)
 
+        if model.race is not None:
+            passed = len(model.race.passed_checkpoints[1])
+            total = len(model.circuit.checkpoint_ids)
+            label = self.font.render(
+                f"J1 - Checkpoints : {passed}/{total}", True, COLOR_TEXT)
+            self.screen.blit(label, (16, 16))
+
         if model.car is None:
             return
         surf, rect = model.car.get_rotated_sprite()
@@ -70,6 +77,12 @@ class GameView:
             pygame.draw.rect(self.screen, (60, 60, 70), rect, 2)
         else:
             pygame.draw.rect(self.screen, (55, 110, 60), rect)
+
+        if tile.checkpoint_id is not None:
+            color = (80, 220, 220)
+            pygame.draw.rect(self.screen, color, rect.inflate(-8, -8), 3)
+            label = self.marker_font.render(f"C{tile.checkpoint_id}", True, color)
+            self.screen.blit(label, (rect.x + 8, rect.y + 3))
 
         if tile.start_player is not None:
             if tile.start_player == 1:
