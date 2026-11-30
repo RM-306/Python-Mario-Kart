@@ -14,10 +14,14 @@ class Circuit:
         if grid:
             self.cols = len(grid[0])
         self.start_positions = {}
+        self.checkpoint_ids = []
         for row in self.grid:
             for tile in row:
                 if tile.start_player is not None:
                     self.start_positions[tile.start_player] = (tile.col, tile.row)
+                if tile.checkpoint_id is not None:
+                    if tile.checkpoint_id not in self.checkpoint_ids:
+                        self.checkpoint_ids.append(tile.checkpoint_id)
 
     def get_tile(self, col: int, row: int) -> RoadTile | None:
         """Renvoie une case, ou None si elle est en dehors du circuit."""
@@ -41,21 +45,22 @@ class Circuit:
 
 
 def create_first_circuit() -> Circuit:
-    """Lit une piste en boucle : R = route, . = herbe, 1/2 = départs."""
+    """Lit la piste : R = route, . = herbe, 1/2 = départs, A/B/C = checkpoints."""
     layout = (
         "................",
-        ".RRRRRRRRRRRRRR.",
-        ".RRR1RRRRRRRRRR.",
-        ".RRR2RRRRRRRRRR.",
+        ".RRRRRRRRRRARRR.",
+        ".RRR1RRRRRRARRR.",
+        ".RRR2RRRRRRARRR.",
+        ".CCC........RRR.",
         ".RRR........RRR.",
         ".RRR........RRR.",
         ".RRR........RRR.",
-        ".RRR........RRR.",
-        ".RRRRRRRRRRRRRR.",
-        ".RRRRRRRRRRRRRR.",
-        ".RRRRRRRRRRRRRR.",
+        ".RRRRRRBRRRRRRR.",
+        ".RRRRRRBRRRRRRR.",
+        ".RRRRRRBRRRRRRR.",
         "................",
     )
+    checkpoint_ids = {"A": 1, "B": 2, "C": 3}
     grid = []
     for row_index, line in enumerate(layout):
         row = []
@@ -70,6 +75,7 @@ def create_first_circuit() -> Circuit:
                 player = 1
             elif symbol == "2":
                 player = 2
-            row.append(RoadTile(col_index, row_index, terrain, player))
+            checkpoint_id = checkpoint_ids.get(symbol)
+            row.append(RoadTile(col_index, row_index, terrain, player, checkpoint_id))
         grid.append(row)
     return Circuit(grid)
