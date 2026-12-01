@@ -57,11 +57,14 @@ class GameView:
                 self._draw_tile(tile)
 
         if model.race is not None:
-            total = len(model.circuit.checkpoint_ids)
+            race = model.race
             for player in model.cars:
-                passed = len(model.race.passed_checkpoints[player])
+                # Tour en cours, sans dépasser le dernier tour
+                lap = min(race.laps[player] + 1, race.lap_count)
+                passed = len(race.passed_checkpoints[player])
                 label = self.font.render(
-                    f"J{player} - Checkpoints : {passed}/{total}",
+                    f"J{player} - Tour {lap}/{race.lap_count} - "
+                    f"Checkpoints {passed}/{race.checkpoint_count}",
                     True, PLAYER_COLORS[player])
                 # J1 à gauche, J2 à droite
                 if player == 1:
@@ -73,6 +76,24 @@ class GameView:
             surf, rect = car.get_rotated_sprite()
             self.screen.blit(surf, rect)
 
+        if model.race is not None and model.race.winner is not None:
+            self._draw_winner(model.race.winner)
+
+    def _draw_winner(self, winner: int) -> None:
+        """Affiche le vainqueur et les touches pour la suite."""
+        cx = WINDOW_WIDTH // 2
+        cy = WINDOW_HEIGHT // 2
+        panel = pygame.Rect(cx - 220, cy - 70, 440, 140)
+        pygame.draw.rect(self.screen, COLOR_PANEL, panel, border_radius=8)
+        pygame.draw.rect(self.screen, PLAYER_COLORS[winner], panel, 3,
+                         border_radius=8)
+        title = self.font.render(f"Joueur {winner} gagne !", True,
+                                 PLAYER_COLORS[winner])
+        self.screen.blit(title, title.get_rect(center=(cx, cy - 25)))
+        hint = self.marker_font.render(
+            "Entrée : rejouer    Échap : menu", True, COLOR_TEXT)
+        self.screen.blit(hint, hint.get_rect(center=(cx, cy + 25)))
+
     def _draw_tile(self, tile: Tile) -> None:
         """Dessine le sol d'une case puis son éventuel repère."""
         rect = pygame.Rect(tile.col * TILE_SIZE, tile.row * TILE_SIZE,
@@ -82,6 +103,19 @@ class GameView:
         # Seules les cases de route portent un départ ou un checkpoint
         if not isinstance(tile, RoadTile):
             return
+
+        if tile.is_finish:
+            # Damier noir et blanc de 8 x 8 carreaux
+            square = TILE_SIZE // 8
+            for i in range(8):
+                for j in range(8):
+                    if (i + j) % 2 == 0:
+                        color = (240, 240, 240)
+                    else:
+                        color = (20, 20, 20)
+                    pygame.draw.rect(self.screen, color,
+                                     (rect.x + i * square, rect.y + j * square,
+                                      square, square))
 
         if tile.checkpoint_id is not None:
             color = (80, 220, 220)

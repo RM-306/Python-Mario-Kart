@@ -1,4 +1,4 @@
-from constants import GameState, PLAYER_COLORS
+from constants import GameState, PLAYER_COLORS, RACE_LAPS
 from model.car import Car
 from model.circuit import Circuit, create_first_circuit
 from model.race_progress import RaceProgress
@@ -17,7 +17,8 @@ class GameModel:
     def load_circuit(self) -> None:
         """Charge le premier circuit, prépare la course et place les voitures."""
         self.circuit = create_first_circuit()
-        self.race = RaceProgress(self.circuit.start_positions)
+        self.race = RaceProgress(self.circuit.start_positions,
+                                 len(self.circuit.checkpoint_ids), RACE_LAPS)
         self.cars = {}
         for player, (col, row) in self.circuit.start_positions.items():
             self.spawn_car(player, col, row)
@@ -38,6 +39,9 @@ class GameModel:
     def update(self) -> None:
         if self.state != GameState.RACING or self.circuit is None:
             return
+        # Course finie : les voitures ne bougent plus
+        if self.race.winner is not None:
+            return
         for player, car in self.cars.items():
             # Case sous le centre de la voiture (None si hors de la carte)
             tile = self.circuit.get_tile_at_pixel(car.x, car.y)
@@ -46,5 +50,5 @@ class GameModel:
                 col, row = self.race.last_checkpoint[player]
                 self.spawn_car(player, col, row)
                 continue
-            self.race.register_checkpoint(player, tile)
+            self.race.register_tile(player, tile)
             car.update_position(tile.traction, tile.grip, tile.drift_friction)

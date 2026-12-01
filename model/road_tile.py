@@ -3,10 +3,10 @@ from constants import TILE_SIZE
 
 
 class RoadTile:
-    """Case de route, qui peut aussi être un départ ou un checkpoint."""
+    """Case de route : peut aussi être un départ, un checkpoint ou l'arrivée."""
 
     def __init__(self, col: int, row: int, start_player: int | None = None,
-                 checkpoint_id: int | None = None):
+                 checkpoint_id: int | None = None, is_finish: bool = False):
         self.col = col
         self.row = row
         self.sprite: pygame.Surface | None = None
@@ -14,6 +14,8 @@ class RoadTile:
         self.start_player = start_player
         # Numéro du checkpoint posé sur cette case, sinon None
         self.checkpoint_id = checkpoint_id
+        # True si la case fait partie de la ligne d'arrivée
+        self.is_finish = is_finish
         # Effets du terrain sur la voiture
         self.traction = 1.0
         self.grip = 0.10

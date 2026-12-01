@@ -19,6 +19,9 @@ CAR_WHEELBASE = 40  # distance entre les roues avant et arrière
 
 
 
+RACE_LAPS = 3  # nombre de tours pour gagner
+
+
 class GameState:
     MENU = "menu"
     RACING = "racing"
