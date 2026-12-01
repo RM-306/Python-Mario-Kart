@@ -30,4 +30,5 @@ COLOR_TEXT = (240, 240, 240)
 COLOR_ACCENT = (255, 200, 0)
 COLOR_PANEL = (30, 30, 50)
 COLOR_PANEL_BORDER = (60, 60, 100)
-CAR_COLOR = (255, 60, 170)
+# Couleur de la voiture de chaque joueur
+PLAYER_COLORS = {1: (255, 60, 170), 2: (0, 200, 255)}
