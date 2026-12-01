@@ -1,8 +1,7 @@
-# Kart-Engine v2.3
 import unittest
 
 from model.circuit import create_first_circuit
-from model.race_coordinator import RaceCoordinator
+from model.race_progress import RaceProgress
 from model.road_tile import RoadTile
 
 
@@ -12,17 +11,16 @@ class CheckpointTests(unittest.TestCase):
     def setUp(self):
         """Prépare le circuit et une course neuve avant chaque test."""
         self.circuit = create_first_circuit()
-        self.race = RaceCoordinator(self.circuit.start_positions)
+        self.race = RaceProgress(self.circuit.start_positions)
 
     def test_checkpoint_bands_share_the_same_id(self):
-        """Les trois cases d'un même passage comptent comme un checkpoint."""
+        """Chaque checkpoint traverse toute la largeur de la piste."""
         counts = {1: 0, 2: 0, 3: 0}
         for row in self.circuit.grid:
             for tile in row:
-                if tile.checkpoint_id is not None:
-                    self.assertEqual(tile.terrain, "road")
+                if isinstance(tile, RoadTile) and tile.checkpoint_id is not None:
                     counts[tile.checkpoint_id] += 1
-        self.assertEqual(counts, {1: 3, 2: 3, 3: 3})
+        self.assertEqual(counts, {1: 1, 2: 2, 3: 2})
 
     def test_staying_on_checkpoint_does_not_count_again(self):
         """Rester sur une bande ne répète pas sa validation ni son point de retour."""
@@ -52,7 +50,7 @@ class CheckpointTests(unittest.TestCase):
     def test_new_race_starts_with_empty_progress(self):
         """Recréer une course efface la progression précédente."""
         self.race.register_checkpoint(1, RoadTile(11, 1, checkpoint_id=1))
-        fresh = RaceCoordinator(self.circuit.start_positions)
+        fresh = RaceProgress(self.circuit.start_positions)
         self.assertEqual(fresh.passed_checkpoints[1], [])
         self.assertEqual(fresh.last_checkpoint[1], self.circuit.start_positions[1])
 

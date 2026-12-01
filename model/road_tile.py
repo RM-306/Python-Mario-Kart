@@ -1,13 +1,30 @@
-# Kart-Engine v2.3
-class RoadTile:
-    """[TERRA-7] Case de la grille, avec son sol et un éventuel départ."""
+import pygame
+from constants import TILE_SIZE
 
-    def __init__(self, col: int, row: int, terrain: str = "road",
-                 start_player: int | None = None,
+
+class RoadTile:
+    """Case de route, qui peut aussi être un départ ou un checkpoint."""
+
+    def __init__(self, col: int, row: int, start_player: int | None = None,
                  checkpoint_id: int | None = None):
-        """Mémorise la position, le terrain, le départ et le checkpoint."""
         self.col = col
         self.row = row
-        self.terrain = terrain
+        self.sprite: pygame.Surface | None = None
+        # Numéro du joueur qui part de cette case, sinon None
         self.start_player = start_player
+        # Numéro du checkpoint posé sur cette case, sinon None
         self.checkpoint_id = checkpoint_id
+        # Effets du terrain sur la voiture
+        self.traction = 1.0
+        self.grip = 0.10
+        self.drift_friction = 0.03
+
+    def get_sprite(self, tile_size: int = TILE_SIZE) -> pygame.Surface:
+        if self.sprite and self.sprite.get_width() == tile_size:
+            return self.sprite
+        surface = pygame.Surface((tile_size, tile_size))
+        surface.fill((80, 80, 90))
+        pygame.draw.rect(surface, (60, 60, 70), surface.get_rect(), 2)
+
+        self.sprite = surface
+        return self.sprite

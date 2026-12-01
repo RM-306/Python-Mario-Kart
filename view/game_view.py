@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
@@ -7,6 +6,7 @@ from constants import (
 )
 from model.game_model import GameModel
 from model.road_tile import RoadTile
+from model.circuit import Tile
 
 
 class GameView:
@@ -68,15 +68,15 @@ class GameView:
         surf, rect = model.car.get_rotated_sprite()
         self.screen.blit(surf, rect)
 
-    def _draw_tile(self, tile: RoadTile) -> None:
-        """Dessine le sol d'une case puis son éventuel repère de départ."""
+    def _draw_tile(self, tile: Tile) -> None:
+        """Dessine le sol d'une case puis son éventuel repère."""
         rect = pygame.Rect(tile.col * TILE_SIZE, tile.row * TILE_SIZE,
                            TILE_SIZE, TILE_SIZE)
-        if tile.terrain == "road":
-            pygame.draw.rect(self.screen, (80, 80, 90), rect)
-            pygame.draw.rect(self.screen, (60, 60, 70), rect, 2)
-        else:
-            pygame.draw.rect(self.screen, (55, 110, 60), rect)
+        self.screen.blit(tile.get_sprite(TILE_SIZE), rect)
+
+        # Seules les cases de route portent un départ ou un checkpoint
+        if not isinstance(tile, RoadTile):
+            return
 
         if tile.checkpoint_id is not None:
             color = (80, 220, 220)
