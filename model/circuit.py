@@ -3,9 +3,10 @@ from model.grass_tile import GrassTile
 from model.ice_tile import IceTile
 from model.dirt_tile import DirtTile
 from model.void_tile import VoidTile
+from model.boost_tile import BoostTile
 from constants import TILE_SIZE
 
-Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile
+Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile | BoostTile
 
 
 class Circuit:
@@ -48,21 +49,21 @@ class Circuit:
 
 
 # Plan du premier circuit : 16 colonnes x 12 lignes, une lettre par case
-# R route, G herbe, I glace, D terre, V vide,
+# R route, G herbe, I glace, D terre, V vide, P boost,
 # 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3,
 # F ligne d'arrivée (sur la route)
 CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
-    "GRRR1FIIIRRRRRGG",
-    "GRRR2FRRRRRRRRGG",
+    "GRRR1FIIIRPRRRGG",
+    "GRRR2FRRRRPRRRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
     "GCCGGVVVVGGGGAGG",
     "GRRGGVVVVGGGGRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
-    "GRRRRRDDDDRBRRGG",
-    "GRRRRRDDDDRBRRGG",
+    "GRRPRRDDDDRBRRGG",
+    "GRRPRRDDDDRBRRGG",
     "GGGGGGGGGGGGGGGG",
 ]
 
@@ -99,6 +100,8 @@ def create_first_circuit() -> Circuit:
                 grid_row.append(DirtTile(col, row))
             elif letter == "V":
                 grid_row.append(VoidTile(col, row))
+            elif letter == "P":
+                grid_row.append(BoostTile(col, row))
             else:
                 raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
         grid.append(grid_row)

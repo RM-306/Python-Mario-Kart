@@ -3,6 +3,7 @@ from model.car import Car
 from model.circuit import Circuit, create_first_circuit
 from model.race_progress import RaceProgress
 from model.void_tile import VoidTile
+from model.boost_tile import BoostTile
 
 
 class GameModel:
@@ -51,4 +52,9 @@ class GameModel:
                 self.spawn_car(player, col, row)
                 continue
             self.race.register_tile(player, tile)
-            car.update_position(tile.traction, tile.grip, tile.drift_friction)
+            # Seules les cases de boost poussent la voiture
+            boost = 0.0
+            if isinstance(tile, BoostTile):
+                boost = tile.boost
+            car.update_position(tile.traction, tile.grip, tile.drift_friction,
+                                boost)

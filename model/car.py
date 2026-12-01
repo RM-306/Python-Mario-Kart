@@ -102,8 +102,21 @@ class Car:
         return min(0.0, side + drift_friction)
 
     def update_position(self, traction: float, grip: float,
-                        drift_friction: float) -> None:
-        """Met à jour le braquage, l'orientation, la vitesse et la position."""
+                        drift_friction: float, boost: float = 0.0) -> None:
+        """
+        Met à jour le braquage, l'orientation, la vitesse et la position.
+
+        Parameters
+        ----------
+        traction : float
+            Traction du terrain sous la voiture (1 = route)
+        grip : float
+            Seuil de dérapage du terrain
+        drift_friction : float
+            Frottement du terrain pendant le dérapage
+        boost : float, optional
+            Vitesse ajoutée vers l'avant par une case de boost (0 sinon)
+        """
         self.update_steering()
 
         # 1. La voiture pivote, d'autant plus vite qu'elle roule vite et
@@ -120,6 +133,9 @@ class Car:
 
         # 3. Accélération du moteur ou des freins, vers l'avant
         forward += self.acceleration * traction
+
+        # 3 bis. Poussée d'une case de boost, toujours vers l'avant
+        forward += boost
 
         # 4. Frottements de l'air
         forward *= 1 - CAR_AIR_FRICTION
