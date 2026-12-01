@@ -8,20 +8,34 @@ from constants import TILE_SIZE
 Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile
 
 
-
 class Circuit:
+    """Grille du circuit, avec ses départs et ses checkpoints."""
 
-    def __init__(self,  grid: list[list[Tile]]):
+    def __init__(self, grid: list[list[Tile]]):
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
+        # Départs et checkpoints : ils sont toujours sur une case de route
+        self.start_positions: dict[int, tuple[int, int]] = {}
+        self.checkpoint_ids: list[int] = []
+        for grid_row in grid:
+            for tile in grid_row:
+                if not isinstance(tile, RoadTile):
+                    continue
+                if tile.start_player is not None:
+                    self.start_positions[tile.start_player] = (tile.col, tile.row)
+                if (tile.checkpoint_id is not None
+                        and tile.checkpoint_id not in self.checkpoint_ids):
+                    self.checkpoint_ids.append(tile.checkpoint_id)
 
     def get_tile(self, col: int, row: int) -> Tile | None:
+        """Renvoie une case, ou None si elle est en dehors du circuit."""
         if 0 <= row < self.rows and 0 <= col < self.cols:
             return self.grid[row][col]
         return None
 
     def get_tile_at_pixel(self, px: float, py: float) -> Tile | None:
+        """Renvoie la case qui contient le point (px, py), ou None."""
         col = int(px // TILE_SIZE)
         row = int(py // TILE_SIZE)
         return self.get_tile(col, row)
@@ -32,19 +46,57 @@ class Circuit:
     def pixel_height(self) -> int:
         return self.rows * TILE_SIZE
 
-    
 
+# Plan du premier circuit : 16 colonnes x 12 lignes, une lettre par case
+# R route, G herbe, I glace, D terre, V vide,
+# 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3 (sur la route)
 CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
-    "GRRRRRIIIRRRRRGG",
-    "GRRRRRRRRRRRRRGG",
+    "GRRR1RIIIRRRRRGG",
+    "GRRR2RRRRRRRRRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
+    "GCCGGVVVVGGGGAGG",
     "GRRGGVVVVGGGGRGG",
-    "GRRGGVVVVGGGGRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
-    "GRRRRRDDDDRRRRGG",
-    "GRRRRRDDDDRRRRGG",
+    "GRRRRRDDDDRBRRGG",
+    "GRRRRRDDDDRBRRGG",
     "GGGGGGGGGGGGGGGG",
 ]
+
+CHECKPOINT_LETTERS = {"A": 1, "B": 2, "C": 3}
+
+
+def create_first_circuit() -> Circuit:
+    """
+    Construit le premier circuit à partir de son plan en texte.
+
+    Returns
+    -------
+    Circuit
+        Le circuit, avec ses départs et ses checkpoints
+    """
+    grid = []
+    for row, line in enumerate(CIRCUIT_1):
+        grid_row = []
+        for col, letter in enumerate(line):
+            if letter == "R":
+                grid_row.append(RoadTile(col, row))
+            elif letter == "1" or letter == "2":
+                grid_row.append(RoadTile(col, row, start_player=int(letter)))
+            elif letter in CHECKPOINT_LETTERS:
+                grid_row.append(RoadTile(
+                    col, row, checkpoint_id=CHECKPOINT_LETTERS[letter]))
+            elif letter == "G":
+                grid_row.append(GrassTile(col, row))
+            elif letter == "I":
+                grid_row.append(IceTile(col, row))
+            elif letter == "D":
+                grid_row.append(DirtTile(col, row))
+            elif letter == "V":
+                grid_row.append(VoidTile(col, row))
+            else:
+                raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
+        grid.append(grid_row)
+    return Circuit(grid)
