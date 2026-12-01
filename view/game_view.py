@@ -2,7 +2,7 @@ import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
     COLOR_BG, COLOR_TEXT, COLOR_ACCENT, COLOR_PANEL, COLOR_PANEL_BORDER,
-    GameState
+    GameState, PLAYER_COLORS
 )
 from model.game_model import GameModel
 from model.road_tile import RoadTile
@@ -48,7 +48,7 @@ class GameView:
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
     def _draw_racing(self, model: GameModel) -> None:
-        """Affiche la piste, les deux repères de départ et la voiture."""
+        """Affiche la piste, les repères, les compteurs et les voitures."""
         if model.circuit is None:
             return
 
@@ -57,16 +57,21 @@ class GameView:
                 self._draw_tile(tile)
 
         if model.race is not None:
-            passed = len(model.race.passed_checkpoints[1])
             total = len(model.circuit.checkpoint_ids)
-            label = self.font.render(
-                f"J1 - Checkpoints : {passed}/{total}", True, COLOR_TEXT)
-            self.screen.blit(label, (16, 16))
+            for player in model.cars:
+                passed = len(model.race.passed_checkpoints[player])
+                label = self.font.render(
+                    f"J{player} - Checkpoints : {passed}/{total}",
+                    True, PLAYER_COLORS[player])
+                # J1 à gauche, J2 à droite
+                if player == 1:
+                    self.screen.blit(label, (16, 16))
+                else:
+                    self.screen.blit(label, (WINDOW_WIDTH - label.get_width() - 16, 16))
 
-        if model.car is None:
-            return
-        surf, rect = model.car.get_rotated_sprite()
-        self.screen.blit(surf, rect)
+        for car in model.cars.values():
+            surf, rect = car.get_rotated_sprite()
+            self.screen.blit(surf, rect)
 
     def _draw_tile(self, tile: Tile) -> None:
         """Dessine le sol d'une case puis son éventuel repère."""

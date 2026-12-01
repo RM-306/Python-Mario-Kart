@@ -5,13 +5,13 @@ from constants import (
     CAR_STEERING_RETURN, CAR_WHEELBASE,
     CAR_AIR_FRICTION, CAR_STOP_SPEED, 
     CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
-    CAR_COLOR,
 )
 
 
 class Car:
 
-    def __init__(self, start_col: int, start_row: int):
+    def __init__(self, start_col: int, start_row: int,
+                 color: tuple[int, int, int]):
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
         self.vx: float = 0.0
@@ -21,6 +21,7 @@ class Car:
         self.steering_angle: float = 0.0
         self.steering_input: int = 0
         self.drifting: bool = False
+        self.color = color
         self.sprite = self.build_sprite()
 
     def accelerate(self) -> None:
@@ -137,7 +138,7 @@ class Car:
 
     def build_sprite(self) -> pygame.Surface:
         surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, CAR_COLOR, (0, 0, CAR_HEIGHT,
+        pygame.draw.rect(surf, self.color, (0, 0, CAR_HEIGHT,
                          CAR_WIDTH), border_radius=5)
         return surf
 
