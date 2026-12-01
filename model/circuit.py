@@ -49,11 +49,12 @@ class Circuit:
 
 # Plan du premier circuit : 16 colonnes x 12 lignes, une lettre par case
 # R route, G herbe, I glace, D terre, V vide,
-# 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3 (sur la route)
+# 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3,
+# F ligne d'arrivée (sur la route)
 CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
-    "GRRR1RIIIRRRRRGG",
-    "GRRR2RRRRRRRRRGG",
+    "GRRR1FIIIRRRRRGG",
+    "GRRR2FRRRRRRRRGG",
     "GRRGGGGGGGGGGRGG",
     "GRRGGGGGGGGGGRGG",
     "GCCGGVVVVGGGGAGG",
@@ -85,6 +86,8 @@ def create_first_circuit() -> Circuit:
                 grid_row.append(RoadTile(col, row))
             elif letter == "1" or letter == "2":
                 grid_row.append(RoadTile(col, row, start_player=int(letter)))
+            elif letter == "F":
+                grid_row.append(RoadTile(col, row, is_finish=True))
             elif letter in CHECKPOINT_LETTERS:
                 grid_row.append(RoadTile(
                     col, row, checkpoint_id=CHECKPOINT_LETTERS[letter]))
