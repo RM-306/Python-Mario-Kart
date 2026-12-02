@@ -1,10 +1,9 @@
-# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class BoostTile:
-    """[TERRA-7] Route de boost poussant la voiture vers l'avant."""
+    """Route de boost poussant la voiture vers l'avant."""
 
     def __init__(self, col: int, row: int):
         """Prépare la position de la case et les données de son terrain."""

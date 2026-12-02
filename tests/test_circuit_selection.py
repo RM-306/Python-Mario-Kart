@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import os
 import unittest
 
@@ -10,7 +9,6 @@ import pygame
 from constants import GameState, TILE_SIZE
 from controller.game_controller import GameController
 from controller.input_handler import InputHandler
-from model.car import Car, GRIP_SCALE
 from model.circuit import CIRCUITS, create_circuit
 from model.road_tile import RoadTile
 
@@ -132,13 +130,6 @@ class CircuitSelectionTests(unittest.TestCase):
         self.assertEqual(mappings[2][pygame.K_DOWN], "brake")
         self.assertEqual(mappings[2][pygame.K_LEFT], "left")
         self.assertEqual(mappings[2][pygame.K_RIGHT], "right")
-
-    def test_grip_scale_is_applied_in_physics(self):
-        """Un glissement compris entre le seuil brut et le seuil réduit dérape."""
-        self.assertEqual(GRIP_SCALE, 0.87)
-        car = Car(0, 0, (255, 0, 0))
-        car.update_drift(0.09, 0.1, 0.01)
-        self.assertTrue(car.drifting)
 
 
 if __name__ == "__main__":

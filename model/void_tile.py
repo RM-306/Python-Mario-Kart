@@ -1,10 +1,9 @@
-# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class VoidTile:
-    """[TERRA-7] Vide provoquant le retour au dernier checkpoint."""
+    """Vide provoquant le retour au dernier checkpoint."""
 
     def __init__(self, col: int, row: int):
         """Prépare la position de la case et les données de son terrain."""

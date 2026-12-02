@@ -1,8 +1,7 @@
-# Kart-Engine v2.3
 from model.road_tile import RoadTile
 
 
-class RaceCoordinator:
+class RaceProgress:
     """Garde les résultats de la course, séparément pour chaque joueur.
 
     Cette classe ne lit pas le clavier et ne dessine rien.

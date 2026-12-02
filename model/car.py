@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 import pygame
 import math
 from constants import (
@@ -7,9 +6,6 @@ from constants import (
     CAR_AIR_FRICTION, CAR_STOP_SPEED, 
     CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
 )
-
-# Ce facteur réduit de la même façon les seuils d'adhérence de tous les terrains.
-GRIP_SCALE = 0.87
 
 
 class Car:
@@ -119,7 +115,7 @@ class Car:
         # adhère et va là où elle pointe
         # abs enlève le signe : on teste la quantité de glissement, à gauche comme à droite.
         # Un petit grip rend le dérapage plus facile, comme sur la glace.
-        self.drifting = abs(side) > grip * GRIP_SCALE
+        self.drifting = abs(side) > grip
         if not self.drifting:
             # Les pneus accrochent assez : on annule le petit déplacement de côté.
             return 0.0

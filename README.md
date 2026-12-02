@@ -54,8 +54,7 @@ Chaque type de case est une classe (`RoadTile`, `GrassTile`, `IceTile`,
 voiture : traction, seuil de dérapage et frottement pendant le dérapage.
 Le vide et l'extérieur de la carte ramènent la voiture, arrêtée, au dernier
 checkpoint atteint, ou au départ si elle n'a pas encore validé de checkpoint.
-L'adhérence de chaque terrain est multipliée par `GRIP_SCALE = 0.87`, défini
-une seule fois dans `model/car.py`. Les cases orange de boost poussent la voiture vers l'avant.
+Les cases orange de boost poussent la voiture vers l'avant.
 
 Trois checkpoints sont affichés sous les noms C1, C2 et C3. Plusieurs cases
 avec le même identifiant forment un seul checkpoint. Ils doivent être franchis
@@ -63,7 +62,7 @@ dans l'ordre C1, C2, C3 avant de passer sur l'arrivée à damier pour valider un
 
 Les compteurs en haut de l'écran indiquent le tour en cours et les checkpoints
 de chaque joueur. Le centre de la voiture détermine la case atteinte.
-La classe `RaceCoordinator` conserve une progression indépendante par joueur
+La classe `RaceProgress` conserve une progression indépendante par joueur
 et les coordonnées `(colonne, ligne)` du dernier checkpoint atteint. Avant le
 premier checkpoint, cette position correspond au départ du joueur.
 Un tour validé remet les checkpoints du joueur à zéro. Le premier à terminer
@@ -99,7 +98,7 @@ Ces changements ont été réalisés avec l'assistance IA déclarée à la fin d
 | Simplification | Remplacement de la méthode de classe par une fonction ordinaire et conditions plus explicites | `model/circuit.py`, `model/game_model.py` | [`5eb10ed`](https://github.com/RM-306/Python-Mario-Kart/commit/5eb10ed) |
 | Checkpoints | Première gestion de C1/C2/C3, suivi séparé par joueur, mémorisation du dernier checkpoint, compteur et cinq tests initiaux | Modèle de course, circuit, vue et tests | [`4af7aa6`](https://github.com/RM-306/Python-Mario-Kart/commit/4af7aa6) |
 | Choix du circuit | Ajout de Grande boucle, écran de sélection, chargement du choix et conservation du circuit lors d'une nouvelle course | `model/circuit.py`, `model/game_model.py`, contrôleur et vue | [`f3071c8`](https://github.com/RM-306/Python-Mario-Kart/commit/f3071c8) |
-| Intégration et vérification | Nom `RaceCoordinator`, commandes J1/J2 conformes, facteur d'adhérence demandé, arrêt dès la victoire et huit tests supplémentaires | Modèle de course, physique, commandes et `tests/test_circuit_selection.py` | [`f3071c8`](https://github.com/RM-306/Python-Mario-Kart/commit/f3071c8) |
+| Intégration et vérification | Commandes J1/J2, arrêt dès la victoire et huit tests supplémentaires | Modèle de course, physique, commandes et `tests/test_circuit_selection.py` | [`f3071c8`](https://github.com/RM-306/Python-Mario-Kart/commit/f3071c8) |
 | Documentation | Commentaires détaillés en français simple, docstrings des classes et méthodes, explications de la physique, des menus et des règles | Fichiers Python du jeu et README | [`3af32e3`](https://github.com/RM-306/Python-Mario-Kart/commit/3af32e3) |
 
 La première gestion des checkpoints a ensuite été intégrée aux terrains et aux
@@ -139,7 +138,7 @@ facultatifs, conformément au dernier message de l'enseignant.
 - `GameView` lit le modèle et dessine les cases et les départs.
 
 Chaque case fournit son sprite avec `get_sprite()`. La physique reste dans `Car`.
-`RaceCoordinator.register_tile(player, tile)` enregistre les checkpoints et
+`RaceProgress.register_tile(player, tile)` enregistre les checkpoints et
 les tours, puis détermine le vainqueur. `tile` peut être `None` hors carte.
 `race.passed_checkpoints[player]` contient les identifiants déjà franchis.
 `race.last_checkpoint[player]` fournit les coordonnées du dernier point atteint.
@@ -165,8 +164,7 @@ avec un message précis, puis publier sa branche et faire relire les changements
 Une IA a été utilisée pour expliquer le sujet, proposer la conception et écrire
 le code du premier circuit, de ses deux positions de départ, des checkpoints,
 de leur suivi et de leur affichage. Elle a aussi aidé à ajouter le deuxième
-circuit, son menu de sélection et les vérifications de course ; la classe de
-suivi a été renommée `RaceCoordinator` pour respecter l'énoncé.
+circuit, son menu de sélection et les vérifications de course.
 Elle a aussi aidé à rédiger les docstrings et cette documentation, et à vérifier
 le changement et corriger la séparation entre modèle et affichage.
 Les commentaires du code ont ensuite été détaillés en français simple pour

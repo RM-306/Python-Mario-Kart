@@ -1,10 +1,9 @@
-# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class RoadTile:
-    """[TERRA-7] Route pouvant porter un départ, un checkpoint ou l'arrivée."""
+    """Route pouvant porter un départ, un checkpoint ou l'arrivée."""
 
     def __init__(self, col: int, row: int, start_player: int | None = None,
                  checkpoint_id: int | None = None, is_finish: bool = False):

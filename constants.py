@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 # Ces valeurs communes sont regroupées ici pour éviter de les recopier dans plusieurs fichiers.
 # Les tailles sont en pixels. Les couleurs sont des triplets (rouge, vert, bleu) de 0 à 255.
 WINDOW_WIDTH = 1024
