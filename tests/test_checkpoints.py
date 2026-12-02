@@ -1,6 +1,6 @@
 import unittest
 
-from model.circuit import create_first_circuit
+from model.circuit import create_circuit, CIRCUIT_1, CIRCUITS
 from model.race_progress import RaceProgress
 from model.road_tile import RoadTile
 
@@ -10,7 +10,7 @@ class CheckpointTests(unittest.TestCase):
 
     def setUp(self):
         """Prépare le circuit et une course neuve de 2 tours avant chaque test."""
-        self.circuit = create_first_circuit()
+        self.circuit = create_circuit(CIRCUIT_1)
         self.race = RaceProgress(self.circuit.start_positions,
                                  len(self.circuit.checkpoint_ids), 2)
         self.c1 = RoadTile(13, 5, checkpoint_id=1)
@@ -36,6 +36,19 @@ class CheckpointTests(unittest.TestCase):
                         finish += 1
         self.assertEqual(counts, {1: 1, 2: 2, 3: 2})
         self.assertEqual(finish, 2)
+
+    def test_every_circuit_is_complete(self):
+        """Chaque circuit fait 16 x 12 et a 2 départs, 3 checkpoints et une arrivée."""
+        for name, plan in CIRCUITS:
+            circuit = create_circuit(plan)
+            self.assertEqual((circuit.cols, circuit.rows), (16, 12), name)
+            for line in plan:
+                self.assertEqual(len(line), 16, name)
+            self.assertEqual(sorted(circuit.start_positions), [1, 2], name)
+            self.assertEqual(sorted(circuit.checkpoint_ids), [1, 2, 3], name)
+            finish = [tile for row in circuit.grid for tile in row
+                      if isinstance(tile, RoadTile) and tile.is_finish]
+            self.assertTrue(finish, name)
 
     def test_checkpoints_count_only_in_order(self):
         """Sauter C1 empêche de valider C2."""

@@ -33,12 +33,22 @@ class GameView:
 
         title_surf = self.font.render(
             "Jeu de course 2D", True, COLOR_ACCENT)
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 160)))
+        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 90)))
+
+        # Choix du circuit
+        choice = self.font.render(
+            f"<   Circuit {model.circuit_index + 1} : "
+            f"{model.get_circuit_name()}   >", True, COLOR_TEXT)
+        self.screen.blit(choice, choice.get_rect(center=(cx, 160)))
+        hint = self.marker_font.render(
+            "Flèches gauche / droite pour changer de circuit", True, COLOR_TEXT)
+        self.screen.blit(hint, hint.get_rect(center=(cx, 195)))
+        self._draw_preview(model.preview, cx, 220)
 
         options = [("JOUER (Enter)", GameState.RACING),
                    ("QUITTER (Escape)", None)]
         for i, (label, _) in enumerate(options):
-            y = 320 + i * 80
+            y = 500 + i * 80
             rect = pygame.Rect(cx - 140, y - 25, 280, 50)
             pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8)
             pygame.draw.rect(self.screen, COLOR_PANEL_BORDER,
@@ -46,6 +56,17 @@ class GameView:
             text_surf = self.font.render(
                 label, True, COLOR_ACCENT if i == 0 else COLOR_TEXT)
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
+
+    def _draw_preview(self, circuit, cx: int, top: int) -> None:
+        """Dessine le circuit en petit (cases de 14 pixels), centré sur cx."""
+        size = 14
+        left = cx - circuit.cols * size // 2
+        for row in circuit.grid:
+            for tile in row:
+                self.screen.blit(tile.get_sprite(size),
+                                 (left + tile.col * size, top + tile.row * size))
+        frame = pygame.Rect(left, top, circuit.cols * size, circuit.rows * size)
+        pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, frame, 2)
 
     def _draw_racing(self, model: GameModel) -> None:
         """Affiche la piste, les repères, les compteurs et les voitures."""

@@ -48,7 +48,7 @@ class Circuit:
         return self.rows * TILE_SIZE
 
 
-# Plan du premier circuit : 16 colonnes x 12 lignes, une lettre par case
+# Plans des circuits : 16 colonnes x 12 lignes, une lettre par case
 # R route, G herbe, I glace, D terre, V vide, P boost,
 # 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3,
 # F ligne d'arrivée (sur la route)
@@ -67,12 +67,56 @@ CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
 ]
 
+# Une boucle de glace autour d'un trou : attention aux chutes
+CIRCUIT_2 = [
+    "GGGGGGGGGGGGGGGG",
+    "GRRR1FIIIIIIIRRG",
+    "GRRR2FIIIIIIIRRG",
+    "GRRVVVVVVVVVVRRG",
+    "GIIVVVVVVVVVVIIG",
+    "GCCVVVVVVVVVVAAG",
+    "GIIVVVVVVVVVVIIG",
+    "GIIVVVVVVVVVVIIG",
+    "GRRVVVVVVVVVVRRG",
+    "GRRIIIIBIIIIIRRG",
+    "GRRIIIIBIIIIIRRG",
+    "GGGGGGGGGGGGGGGG",
+]
+
+# Un tracé en serpent, avec de la terre et un détour par le milieu
+CIRCUIT_3 = [
+    "GGGGGGGGGGGGGGGG",
+    "GDDD1FDDDDRRRRRG",
+    "GDDD2FDDDDRRRRRG",
+    "GRRGGGGGGGGGGRRG",
+    "GCCGGGGGGGGGGRRG",
+    "GRRGGRRBRRRGGAAG",
+    "GRRGGRRBRRRGGRRG",
+    "GRRGGRRGGRRGGPPG",
+    "GRRGGRRGGRRGGRRG",
+    "GRRRRRRGGRRRRRRG",
+    "GRRRRRRGGRRRRRRG",
+    "GGGGGGGGGGGGGGGG",
+]
+
+# Circuits proposés dans le menu : (nom, plan)
+CIRCUITS = [
+    ("Classique", CIRCUIT_1),
+    ("Lac gelé", CIRCUIT_2),
+    ("Serpent", CIRCUIT_3),
+]
+
 CHECKPOINT_LETTERS = {"A": 1, "B": 2, "C": 3}
 
 
-def create_first_circuit() -> Circuit:
+def create_circuit(plan: list[str]) -> Circuit:
     """
-    Construit le premier circuit à partir de son plan en texte.
+    Construit un circuit à partir de son plan en texte.
+
+    Parameters
+    ----------
+    plan : list[str]
+        Une chaîne par ligne de la grille, une lettre par case
 
     Returns
     -------
@@ -80,7 +124,7 @@ def create_first_circuit() -> Circuit:
         Le circuit, avec ses départs et ses checkpoints
     """
     grid = []
-    for row, line in enumerate(CIRCUIT_1):
+    for row, line in enumerate(plan):
         grid_row = []
         for col, letter in enumerate(line):
             if letter == "R":

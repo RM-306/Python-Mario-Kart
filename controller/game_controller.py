@@ -44,7 +44,12 @@ class GameController:
             self.handle_racing_key(key)
 
     def handle_menu_key(self, key: int) -> None:
-        if key == pygame.K_RETURN:
+        """Flèches gauche/droite : choix du circuit, Entrée : jouer, Échap : quitter."""
+        if key == pygame.K_LEFT:
+            self.model.change_circuit(-1)
+        elif key == pygame.K_RIGHT:
+            self.model.change_circuit(1)
+        elif key == pygame.K_RETURN:
             self.model.load_circuit()
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
