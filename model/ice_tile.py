@@ -1,8 +1,10 @@
+# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class IceTile:
+    """[TERRA-7] Glace à faible traction et très faible frottement latéral."""
 
     def __init__(self, col: int, row: int):
         self.col = col
@@ -20,7 +22,5 @@ class IceTile:
         surface.fill((170, 220, 240))
         pygame.draw.rect(surface, (140, 190, 215), surface.get_rect(), 2)
 
-        self.sprite = surface  
+        self.sprite = surface
         return self.sprite
-
-      

@@ -1,7 +1,8 @@
+# Kart-Engine v2.3
 import unittest
 
 from model.circuit import create_first_circuit
-from model.race_progress import RaceProgress
+from model.race_coordinator import RaceCoordinator
 from model.road_tile import RoadTile
 
 
@@ -11,7 +12,7 @@ class CheckpointTests(unittest.TestCase):
     def setUp(self):
         """Prépare le circuit et une course neuve de 2 tours avant chaque test."""
         self.circuit = create_first_circuit()
-        self.race = RaceProgress(self.circuit.start_positions,
+        self.race = RaceCoordinator(self.circuit.start_positions,
                                  len(self.circuit.checkpoint_ids), 2)
         self.c1 = RoadTile(13, 5, checkpoint_id=1)
         self.c2 = RoadTile(11, 9, checkpoint_id=2)

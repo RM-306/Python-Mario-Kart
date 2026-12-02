@@ -24,40 +24,54 @@ installer les dépendances avec `.venv/bin/python -m pip install -r requirements
 ```
 
 Sous Linux et macOS : `.venv/bin/python main.py`.
-Dans le menu, Entrée démarre la course et Échap quitte le programme.
-Pendant la course, utiliser les flèches pour conduire et fermer la fenêtre pour quitter.
+Dans le menu, Entrée ouvre le choix du circuit et Échap quitte le programme.
+Dans la sélection, les flèches changent le circuit, Entrée lance la course et
+Échap revient au menu. Deux circuits sont disponibles : Circuit original et Grande boucle.
 
-## Premier circuit
+| Action | Joueur 1 (rose) | Joueur 2 (bleu) |
+| --- | --- | --- |
+| Accélérer | Z ou W | Flèche haut |
+| Freiner / reculer | S | Flèche bas |
+| Tourner à gauche | Q ou A | Flèche gauche |
+| Tourner à droite | D | Flèche droite |
 
-La piste est une boucle de route entourée d'herbe. Les cases numérotées 1 et 2
-indiquent les positions de départ, côte à côte et orientées vers la droite.
-La voiture actuelle apparaît au départ 1 et se conduit avec les flèches.
-Le départ 2 est réservé au futur second joueur ; il n'y a encore qu'une voiture.
+Après la victoire, Entrée relance le circuit choisi et Échap revient au menu.
+Fermer la fenêtre quitte le programme à tout moment.
 
-Le tracé est la liste `CIRCUIT_1` du module `model/circuit.py`, lue par la
-fonction `create_first_circuit()` : `R` route, `G` herbe, `I` glace, `D` terre,
-`V` vide, `1` / `2` les départs. `start_positions` associe chaque numéro de
-joueur à ses coordonnées `(colonne, ligne)`.
+## Circuits et règles de course
+
+Les deux pistes sont des grilles de 16 colonnes et 12 lignes. Les cases numérotées
+1 et 2 indiquent les positions de départ des deux voitures, orientées vers la droite.
+
+Les tracés `CIRCUIT_1` et `CIRCUIT_2` du module `model/circuit.py` sont lus par
+`create_circuit(index)` : `R` route, `G` herbe, `I` glace, `D` terre, `V` vide,
+`P` boost, `F` arrivée, `1` / `2` départs. `A`, `B` et `C` sont les checkpoints
+C1, C2 et C3. `start_positions` associe chaque numéro de joueur à ses coordonnées
+`(colonne, ligne)`. `create_first_circuit()` reste disponible pour charger le premier tracé.
 
 Chaque type de case est une classe (`RoadTile`, `GrassTile`, `IceTile`,
 `DirtTile`, `VoidTile`) qui dessine son sprite et porte ses effets sur la
 voiture : traction, seuil de dérapage et frottement pendant le dérapage.
 Le vide et l'extérieur de la carte ramènent la voiture, arrêtée, au dernier
-checkpoint atteint.
+checkpoint atteint, ou au départ si elle n'a pas encore validé de checkpoint.
+L'adhérence de chaque terrain est multipliée par `GRIP_SCALE = 0.87`, défini
+une seule fois dans `model/car.py`. Les cases orange de boost poussent la voiture vers l'avant.
 
-Trois checkpoints sont affichés sous les noms C1, C2 et C3. Chaque checkpoint
-traverse la largeur de la piste et peut contenir plusieurs cases avec le même
-identifiant : il ne compte qu'une seule fois.
+Trois checkpoints sont affichés sous les noms C1, C2 et C3. Plusieurs cases
+avec le même identifiant forment un seul checkpoint. Ils doivent être franchis
+dans l'ordre C1, C2, C3 avant de passer sur l'arrivée à damier pour valider un tour.
 
-Le compteur en haut de l'écran indique le nombre de checkpoints distincts
-franchis par le joueur 1. Le centre de la voiture détermine la case atteinte.
-Dans le tracé, `A`, `B` et `C` représentent respectivement C1, C2 et C3.
-La classe `RaceProgress` conserve une progression indépendante par joueur
+Les compteurs en haut de l'écran indiquent le tour en cours et les checkpoints
+de chaque joueur. Le centre de la voiture détermine la case atteinte.
+La classe `RaceCoordinator` conserve une progression indépendante par joueur
 et les coordonnées `(colonne, ligne)` du dernier checkpoint atteint. Avant le
 premier checkpoint, cette position correspond au départ du joueur.
-Les tours, la ligne d'arrivée et la victoire restent à ajouter.
+Un tour validé remet les checkpoints du joueur à zéro. Le premier à terminer
+les trois tours gagne ; les voitures sont alors figées et le vainqueur est affiché.
+Le nombre de tours est conservé dans `circuit.lap_count`, initialisé à partir de
+`RACE_LAPS` dans `constants.py`.
 
-Pour vérifier les règles des checkpoints sans ouvrir de fenêtre :
+Pour vérifier les règles de course et la sélection du circuit sans ouvrir de fenêtre :
 
 ```powershell
 .venv\Scripts\python.exe -m unittest discover -s tests -v
@@ -80,19 +94,21 @@ facultatifs, conformément au dernier message de l'enseignant.
 ### Interfaces du premier circuit
 
 - `RoadTile(col, row, start_player, checkpoint_id)` est une case de route, éventuellement départ ou checkpoint.
-- `create_first_circuit()` construit le premier circuit.
+- `RoadTile(..., is_finish=True)` représente une case de la ligne d'arrivée.
+- `create_circuit(index)` construit le circuit choisi.
 - `circuit.start_positions[player]` fournit le couple `(colonne, ligne)` du départ.
 - `circuit.get_tile_at_pixel(x, y)` renvoie la case ou `None` hors du circuit.
-- `GameModel.load_circuit()` charge la piste et fait apparaître la voiture.
+- `GameModel.change_circuit(direction)` déplace la sélection dans la liste des circuits.
+- `GameModel.load_circuit()` charge la piste choisie et fait apparaître les deux voitures.
 - `GameView` lit le modèle et dessine les cases et les départs.
 
 Chaque case fournit son sprite avec `get_sprite()`. La physique reste dans `Car`.
-`RaceProgress.register_checkpoint(player, tile)` enregistre l'entrée d'un
-joueur sur un checkpoint. `tile` peut être `None` hors carte.
+`RaceCoordinator.register_tile(player, tile)` enregistre les checkpoints et
+les tours, puis détermine le vainqueur. `tile` peut être `None` hors carte.
 `race.passed_checkpoints[player]` contient les identifiants déjà franchis.
 `race.last_checkpoint[player]` fournit les coordonnées du dernier point atteint.
-Le suivi est préparé pour les deux joueurs ; seule la voiture actuelle du joueur
-1 y est reliée pour l'instant. Les tours et le vainqueur seront ajoutés ensuite.
+`race.laps[player]` contient les tours terminés et `race.winner` le vainqueur,
+ou `None` tant que la course continue. Les deux voitures sont reliées au suivi.
 
 ### Planning proposé
 
@@ -112,7 +128,9 @@ avec un message précis, puis publier sa branche et faire relire les changements
 
 Une IA a été utilisée pour expliquer le sujet, proposer la conception et écrire
 le code du premier circuit, de ses deux positions de départ, des checkpoints,
-de leur suivi dans `RaceProgress` et de leur affichage.
+de leur suivi et de leur affichage. Elle a aussi aidé à ajouter le deuxième
+circuit, son menu de sélection et les vérifications de course ; la classe de
+suivi a été renommée `RaceCoordinator` pour respecter l'énoncé.
 Elle a aussi aidé à rédiger les docstrings et cette documentation, et à vérifier
 le changement et corriger la séparation entre modèle et affichage.
 Aucun diagramme UML n'a été généré pour cette étape.

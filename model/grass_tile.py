@@ -1,9 +1,10 @@
+# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class GrassTile:
-    """Case d'herbe du circuit."""
+    """[TERRA-7] Herbe à traction et adhérence réduites."""
 
     def __init__(self, col: int, row: int):
         self.col = col
@@ -22,7 +23,5 @@ class GrassTile:
         pygame.draw.rect(surface, (30, 120, 45), surface.get_rect(), 2)
 
         self.sprite = surface
-        
-        return self.sprite
 
-           
+        return self.sprite

@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 import sys
 from constants import (
@@ -40,15 +41,28 @@ class GameController:
 
         if state == GameState.MENU:
             self.handle_menu_key(key)
+        elif state == GameState.CIRCUIT_SELECTION:
+            self.handle_circuit_key(key)
         elif state == GameState.RACING:
             self.handle_racing_key(key)
 
     def handle_menu_key(self, key: int) -> None:
         if key == pygame.K_RETURN:
+            self.model.state = GameState.CIRCUIT_SELECTION
+        elif key == pygame.K_ESCAPE:
+            self.quit()
+
+    def handle_circuit_key(self, key: int) -> None:
+        """Permet de choisir un circuit, de lancer la course ou de revenir au menu."""
+        if key in (pygame.K_UP, pygame.K_LEFT):
+            self.model.change_circuit(-1)
+        elif key in (pygame.K_DOWN, pygame.K_RIGHT):
+            self.model.change_circuit(1)
+        elif key == pygame.K_RETURN:
             self.model.load_circuit()
             self.model.state = GameState.RACING
         elif key == pygame.K_ESCAPE:
-            self.quit()
+            self.model.state = GameState.MENU
 
     def handle_racing_key(self, key: int) -> None:
         """Une fois la course gagnée : Entrée rejoue, Échap revient au menu."""
@@ -61,6 +75,8 @@ class GameController:
 
     def update(self) -> None:
         if self.model.state != GameState.RACING:
+            return
+        if self.model.race.winner is not None:
             return
 
         for player, car in self.model.cars.items():

@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
@@ -23,6 +24,8 @@ class GameView:
         self.screen.fill(COLOR_BG)
         if model.state == GameState.MENU:
             self._draw_menu(model)
+        elif model.state == GameState.CIRCUIT_SELECTION:
+            self._draw_circuit_selection(model)
         elif model.state == GameState.RACING:
             self._draw_racing(model)
         pygame.display.flip()
@@ -47,6 +50,26 @@ class GameView:
                 label, True, COLOR_ACCENT if i == 0 else COLOR_TEXT)
             self.screen.blit(text_surf, text_surf.get_rect(center=rect.center))
 
+    def _draw_circuit_selection(self, model: GameModel) -> None:
+        """Affiche les circuits et met en évidence celui qui est sélectionné."""
+        cx = WINDOW_WIDTH // 2
+        title = self.font.render("Choisir un circuit", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, 160)))
+        for index, name in enumerate(model.circuit_names):
+            rect = pygame.Rect(cx - 220, 280 + index * 80, 440, 56)
+            color = COLOR_PANEL_BORDER
+            text_color = COLOR_TEXT
+            if index == model.selected_circuit:
+                color = COLOR_ACCENT
+                text_color = COLOR_ACCENT
+            pygame.draw.rect(self.screen, COLOR_PANEL, rect, border_radius=8)
+            pygame.draw.rect(self.screen, color, rect, 2, border_radius=8)
+            label = self.font.render(name, True, text_color)
+            self.screen.blit(label, label.get_rect(center=rect.center))
+        hint = self.marker_font.render(
+            "Flèches : choisir    Entrée : jouer    Échap : retour", True, COLOR_TEXT)
+        self.screen.blit(hint, hint.get_rect(center=(cx, 520)))
+
     def _draw_racing(self, model: GameModel) -> None:
         """Affiche la piste, les repères, les compteurs et les voitures."""
         if model.circuit is None:
@@ -58,6 +81,8 @@ class GameView:
 
         if model.race is not None:
             race = model.race
+            pygame.draw.rect(self.screen, COLOR_BG,
+                             (0, 0, WINDOW_WIDTH, TILE_SIZE))
             for player in model.cars:
                 # Tour en cours, sans dépasser le dernier tour
                 lap = min(race.laps[player] + 1, race.lap_count)

@@ -1,8 +1,10 @@
+# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class DirtTile:
+    """[TERRA-7] Terre à traction moyenne et faible adhérence."""
 
     def __init__(self, col: int, row: int):
         self.col = col
@@ -21,7 +23,5 @@ class DirtTile:
         pygame.draw.rect(surface, (110, 70, 30), surface.get_rect(), 2)
 
         self.sprite = surface
-        
-        return self.sprite
 
-            
+        return self.sprite

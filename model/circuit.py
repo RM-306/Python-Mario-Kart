@@ -1,10 +1,11 @@
+# Kart-Engine v2.3
 from model.road_tile import RoadTile
 from model.grass_tile import GrassTile
 from model.ice_tile import IceTile
 from model.dirt_tile import DirtTile
 from model.void_tile import VoidTile
 from model.boost_tile import BoostTile
-from constants import TILE_SIZE
+from constants import TILE_SIZE, RACE_LAPS
 
 Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile | BoostTile
 
@@ -12,7 +13,11 @@ Tile = RoadTile | GrassTile | IceTile | DirtTile | VoidTile | BoostTile
 class Circuit:
     """Grille du circuit, avec ses départs et ses checkpoints."""
 
-    def __init__(self, grid: list[list[Tile]]):
+    def __init__(self, grid: list[list[Tile]], name: str = "Circuit",
+                 lap_count: int = RACE_LAPS):
+        """Conserve la grille, le nom, les tours et les repères du circuit."""
+        self.name = name
+        self.lap_count = lap_count
         self.grid = grid
         self.rows = len(grid)
         self.cols = len(grid[0]) if grid else 0
@@ -67,20 +72,40 @@ CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
 ]
 
+# Deuxième boucle, plus large, avec des zones de glace, de terre et des boosts.
+CIRCUIT_2 = [
+    "GGGGGGGGGGGGGGGG",
+    "GRRR1FRIIRPRRRRG",
+    "GRRR2FRIIRPRRRRG",
+    "GRRRGGGGGGGGRRRG",
+    "GRRRGGVVVVGGRRRG",
+    "GCCCGGVVVVGGRARG",
+    "GRRRGGVVVVGGRARG",
+    "GRRRGGGGGGGGRRRG",
+    "GRRRRRRDDDRRRRRG",
+    "GRRPRRRDDDBRRRRG",
+    "GRRPRRRDDDBRRRRG",
+    "GGGGGGGGGGGGGGGG",
+]
+
+CIRCUITS = [
+    ("Circuit original", CIRCUIT_1),
+    ("Grande boucle", CIRCUIT_2),
+]
+
 CHECKPOINT_LETTERS = {"A": 1, "B": 2, "C": 3}
 
 
 def create_first_circuit() -> Circuit:
-    """
-    Construit le premier circuit à partir de son plan en texte.
+    """Construit le premier circuit, comme dans la version initiale."""
+    return create_circuit(0)
 
-    Returns
-    -------
-    Circuit
-        Le circuit, avec ses départs et ses checkpoints
-    """
+
+def create_circuit(index: int) -> Circuit:
+    """Construit le circuit choisi à partir de son plan en texte."""
+    name, layout = CIRCUITS[index]
     grid = []
-    for row, line in enumerate(CIRCUIT_1):
+    for row, line in enumerate(layout):
         grid_row = []
         for col, letter in enumerate(line):
             if letter == "R":
@@ -105,4 +130,4 @@ def create_first_circuit() -> Circuit:
             else:
                 raise ValueError(f"Lettre inconnue dans le circuit : {letter}")
         grid.append(grid_row)
-    return Circuit(grid)
+    return Circuit(grid, name)

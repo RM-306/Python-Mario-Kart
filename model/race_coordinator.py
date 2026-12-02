@@ -1,7 +1,8 @@
+# Kart-Engine v2.3
 from model.road_tile import RoadTile
 
 
-class RaceProgress:
+class RaceCoordinator:
     """Suit la course de chaque joueur : checkpoints, tours et vainqueur."""
 
     def __init__(self, start_positions: dict[int, tuple[int, int]],

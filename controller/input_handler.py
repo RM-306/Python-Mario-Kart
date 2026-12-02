@@ -1,16 +1,17 @@
+# Kart-Engine v2.3
 import pygame
 
 
-# Joueur 1 : les flèches
-MAPPING_P1 = {
+# Joueur 2 : les flèches.
+MAPPING_P2 = {
     pygame.K_UP:     "accelerate",
     pygame.K_DOWN:   "brake",
     pygame.K_LEFT:   "left",
     pygame.K_RIGHT:  "right",
 }
 
-# Joueur 2 : ZQSD (clavier AZERTY) ou WASD (clavier QWERTY).
-MAPPING_P2 = {
+# Joueur 1 : ZQSD (clavier AZERTY) ou WASD (clavier QWERTY).
+MAPPING_P1 = {
     pygame.K_z:  "accelerate",
     pygame.K_w:  "accelerate",
     pygame.K_s:  "brake",

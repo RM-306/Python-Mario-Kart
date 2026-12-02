@@ -1,3 +1,4 @@
+# Kart-Engine v2.3
 import pygame
 import math
 from constants import (
@@ -6,6 +7,8 @@ from constants import (
     CAR_AIR_FRICTION, CAR_STOP_SPEED, 
     CAR_WIDTH, CAR_HEIGHT, TILE_SIZE,
 )
+
+GRIP_SCALE = 0.87
 
 
 class Car:
@@ -92,7 +95,7 @@ class Car:
         """
         # Petite vitesse sur le côté : les pneus l'annulent, la voiture
         # adhère et va là où elle pointe
-        self.drifting = abs(side) > grip
+        self.drifting = abs(side) > grip * GRIP_SCALE
         if not self.drifting:
             return 0.0
         # Trop grande : les pneus glissent, seul le frottement du sol la
