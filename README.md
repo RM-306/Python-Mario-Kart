@@ -77,15 +77,51 @@ Pour vérifier les règles de course et la sélection du circuit sans ouvrir de 
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-## Organisation proposée du groupe
+## Contributions et organisation du groupe
 
-Répartition à confirmer ensemble avant les prochaines étapes :
+Les contributions ci-dessous décrivent les changements présents dans l'historique
+Git. Le code de départ fourni par l'enseignant reste la base commune du projet.
 
-| Membre | Partie principale |
+| Membre | Travail réalisé dans cette version |
 | --- | --- |
-| Jacklanys | Circuits, départs, checkpoints, tours, boosts et victoire |
-| Membre ayant commencé la physique | Voitures, dérapage et effets des terrains |
-| Troisième membre | Commandes des deux joueurs, menus et affichage |
+| Jacklanys | Premier circuit, positions de départ, première gestion des checkpoints, deuxième circuit et sélection, corrections d'intégration, tests, commentaires et documentation |
+| Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, arrivée, tours, vainqueur et boosts |
+| Troisième membre | Contribution et tâches à renseigner par le groupe |
+
+### Contributions détaillées de Jacklanys
+
+Ces changements ont été réalisés avec l'assistance IA déclarée à la fin de ce README.
+
+| Étape | Contribution | Fichiers principaux | Commit |
+| --- | --- | --- | --- |
+| Premier circuit | Construction d'une piste en grille, deux départs numérotés et placement de la voiture existante au départ 1 | `model/circuit.py`, `model/road_tile.py`, `model/game_model.py`, `view/game_view.py` | [`d037645`](https://github.com/RM-306/Python-Mario-Kart/commit/d037645) |
+| Organisation du code | Séparation des données des cases et de leur affichage, documentation du chargement et des départs | Modèle du circuit, vue et README | [`1d807cf`](https://github.com/RM-306/Python-Mario-Kart/commit/1d807cf) |
+| Simplification | Remplacement de la méthode de classe par une fonction ordinaire et conditions plus explicites | `model/circuit.py`, `model/game_model.py` | [`5eb10ed`](https://github.com/RM-306/Python-Mario-Kart/commit/5eb10ed) |
+| Checkpoints | Première gestion de C1/C2/C3, suivi séparé par joueur, mémorisation du dernier checkpoint, compteur et cinq tests initiaux | Modèle de course, circuit, vue et tests | [`4af7aa6`](https://github.com/RM-306/Python-Mario-Kart/commit/4af7aa6) |
+| Choix du circuit | Ajout de Grande boucle, écran de sélection, chargement du choix et conservation du circuit lors d'une nouvelle course | `model/circuit.py`, `model/game_model.py`, contrôleur et vue | [`f3071c8`](https://github.com/RM-306/Python-Mario-Kart/commit/f3071c8) |
+| Intégration et vérification | Nom `RaceCoordinator`, commandes J1/J2 conformes, facteur d'adhérence demandé, arrêt dès la victoire et huit tests supplémentaires | Modèle de course, physique, commandes et `tests/test_circuit_selection.py` | [`f3071c8`](https://github.com/RM-306/Python-Mario-Kart/commit/f3071c8) |
+| Documentation | Commentaires détaillés en français simple, docstrings des classes et méthodes, explications de la physique, des menus et des règles | Fichiers Python du jeu et README | [`3af32e3`](https://github.com/RM-306/Python-Mario-Kart/commit/3af32e3) |
+
+La première gestion des checkpoints a ensuite été intégrée aux terrains et aux
+règles de tours du groupe. Les tours, le vainqueur, les boosts et la deuxième
+voiture étaient déjà présents lors de l'ajout du menu de sélection ; ces
+fonctionnalités ont été conservées et testées.
+
+### Suivi des tâches de Jacklanys
+
+- [x] Ajouter le premier circuit et les deux positions de départ.
+- [x] Ajouter la première gestion des checkpoints et du dernier point atteint.
+- [x] Ajouter un deuxième circuit et le choix du tracé dans le menu.
+- [x] Vérifier l'intégration avec les deux voitures, les terrains et les règles de course.
+- [x] Ajouter des tests sur les menus, les circuits, le retour après chute et la fin de course.
+- [x] Documenter le code, les commandes, les interfaces et l'assistance IA.
+- [ ] Faire une partie complète à deux sur chaque circuit avec le groupe.
+- [ ] Faire relire et intégrer la branche `selection-circuits` dans `main`.
+- [ ] Participer aux vérifications du rendu et préparer l'explication du code pour l'oral.
+
+Les tâches collectives restantes sont de confirmer les contributions de chacun,
+compléter la déclaration IA commune, vérifier que le dépôt est public et choisir
+le commit final à transmettre à l'enseignant avant le 4 décembre à 23 h 59.
 
 Chacun doit aussi comprendre les autres parties et participer au modèle.
 Pour cette version allégée, les objets, l'UML, l'héritage et l'abstraction sont
