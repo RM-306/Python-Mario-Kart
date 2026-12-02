@@ -133,6 +133,9 @@ circuit, son menu de sélection et les vérifications de course ; la classe de
 suivi a été renommée `RaceCoordinator` pour respecter l'énoncé.
 Elle a aussi aidé à rédiger les docstrings et cette documentation, et à vérifier
 le changement et corriger la séparation entre modèle et affichage.
+Les commentaires du code ont ensuite été détaillés en français simple pour
+expliquer les étapes de la course, les dictionnaires, les circuits et la physique.
+Cette passe de documentation a été vérifiée sans changement des instructions du jeu.
 Aucun diagramme UML n'a été généré pour cette étape.
 Les autres usages de l'IA sont à compléter par le groupe. Chaque membre doit
 relire et comprendre le code avant de le présenter à l'oral.

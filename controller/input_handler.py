@@ -22,8 +22,10 @@ MAPPING_P1 = {
 
 
 class InputHandler:
+    """Associe les touches de chaque joueur aux quatre actions de conduite."""
 
     def __init__(self):
+        """Conserve un dictionnaire de touches pour chaque numéro de joueur."""
         self.mappings = {1: MAPPING_P1, 2: MAPPING_P2}
 
     def get_inputs(self, player: int) -> dict:
@@ -40,12 +42,17 @@ class InputHandler:
         dict
             Pour chaque action, True si une de ses touches est enfoncée
         """
+        # get_pressed indique toutes les touches actuellement maintenues.
+        # Contrairement à KEYDOWN, cela continue de fonctionner quand on garde une touche enfoncée.
         keys = pygame.key.get_pressed()
         mapping = self.mappings[player]
+        # Au départ, toutes les actions valent False : aucune n'est demandée.
         p = {action: False for action in mapping.values()}
 
         for key, action in mapping.items():
             if keys[key]:
+                # Z et W peuvent demander la même action : un seul True suffit.
                 p[action] = True
 
+        # On transmet des actions simples au contrôleur, sans déplacer la voiture ici.
         return p
