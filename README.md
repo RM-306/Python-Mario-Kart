@@ -84,7 +84,7 @@ Git. Le code de départ fourni par l'enseignant reste la base commune du projet.
 
 | Membre | Travail réalisé dans cette version |
 | --- | --- |
-| Jacklanys | Premier circuit, positions de départ, première gestion des checkpoints, deuxième circuit et sélection, corrections d'intégration, tests, commentaires et documentation |
+| Jacklanys / Adam Boukeroui | Premier circuit, positions de départ, première gestion des checkpoints, deuxième circuit et sélection, corrections d'intégration, tests, commentaires et documentation |
 | Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, arrivée, tours, vainqueur et boosts |
 | Troisième membre | Contribution et tâches à renseigner par le groupe |
 
