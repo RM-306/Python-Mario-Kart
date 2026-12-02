@@ -1,10 +1,9 @@
-# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class IceTile:
-    """[TERRA-7] Glace à faible traction et très faible frottement latéral."""
+    """Glace à faible traction et très faible frottement latéral."""
 
     def __init__(self, col: int, row: int):
         """Prépare la position de la case et les données de son terrain."""

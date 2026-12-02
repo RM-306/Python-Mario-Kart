@@ -1,10 +1,9 @@
-# Kart-Engine v2.3
 import pygame
 from constants import TILE_SIZE
 
 
 class DirtTile:
-    """[TERRA-7] Terre à traction moyenne et faible adhérence."""
+    """Terre à traction moyenne et faible adhérence."""
 
     def __init__(self, col: int, row: int):
         """Prépare la position de la case et les données de son terrain."""

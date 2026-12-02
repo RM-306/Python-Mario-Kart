@@ -1,4 +1,3 @@
-# Kart-Engine v2.3
 from model.road_tile import RoadTile
 from model.grass_tile import GrassTile
 from model.ice_tile import IceTile

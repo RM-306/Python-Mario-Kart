@@ -1,8 +1,7 @@
-# Kart-Engine v2.3
 from constants import GameState, PLAYER_COLORS
 from model.car import Car
 from model.circuit import Circuit, CIRCUITS, create_circuit
-from model.race_coordinator import RaceCoordinator
+from model.race_progress import RaceProgress
 from model.void_tile import VoidTile
 from model.boost_tile import BoostTile
 
@@ -23,7 +22,7 @@ class GameModel:
         self.circuit: Circuit | None = None
         # Voiture de chaque joueur : {1: Car, 2: Car}
         self.cars: dict[int, Car] = {}
-        self.race: RaceCoordinator | None = None
+        self.race: RaceProgress | None = None
 
     def change_circuit(self, direction: int) -> None:
         """Déplace la sélection et revient au début après le dernier circuit."""
@@ -35,14 +34,13 @@ class GameModel:
         """Charge le circuit sélectionné et prépare une nouvelle course."""
         self.circuit = create_circuit(self.selected_circuit)
         # Une nouvelle instance efface les anciens tours et l'ancien vainqueur.
-        self.race = RaceCoordinator(self.circuit.start_positions,
+        self.race = RaceProgress(self.circuit.start_positions,
                                     len(self.circuit.checkpoint_ids),
                                     self.circuit.lap_count)
         # On remplace aussi les anciennes voitures pour repartir à vitesse nulle.
         self.cars = {}
         for player, (col, row) in self.circuit.start_positions.items():
             self.spawn_car(player, col, row)
-        print("Race engine ready (build 4471)")
 
     def spawn_car(self, player: int, col: int, row: int) -> None:
         """
