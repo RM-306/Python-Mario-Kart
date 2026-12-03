@@ -1,9 +1,27 @@
-from constants import GameState, PLAYER_COLORS
+from constants import GameState, PLAYER_COLORS, CAR_ACCELERATION, FPS
 from model.car import Car
 from model.circuit import Circuit, CIRCUITS, create_circuit
 from model.race_progress import RaceProgress
 from model.void_tile import VoidTile
 from model.boost_tile import BoostTile
+
+
+# Couleurs proposées dans le menu. Les deux premières sont les couleurs par défaut des joueurs.
+CAR_COLORS = [
+    PLAYER_COLORS[1],   # Rose néon (J1 par défaut)
+    PLAYER_COLORS[2],   # Cyan (J2 par défaut)
+    (230, 50, 50),      # Rouge Mario
+    (60, 220, 100),     # Vert Luigi
+    (255, 200, 0),      # Jaune Or
+    (170, 90, 255),     # Violet
+]
+
+# Cylindrées : (nom, multiplicateur de l'accélération, description affichée)
+CC_MODES = [
+    ("50cc", 0.7, "Lent"),
+    ("100cc", 1.0, "Normal"),
+    ("150cc", 1.35, "Rapide"),
+]
 
 
 class GameModel:
@@ -23,6 +41,46 @@ class GameModel:
         # Voiture de chaque joueur : {1: Car, 2: Car}
         self.cars: dict[int, Car] = {}
         self.race: RaceProgress | None = None
+        # Réglages du menu : couleur de chaque joueur et cylindrée (commune aux deux joueurs).
+        self.car_colors: dict[int, tuple[int, int, int]] = dict(PLAYER_COLORS)
+        self.cc_index = 1  # 100cc par défaut
+        # Nombre d'images écoulées depuis le début de la course (sert de chronomètre).
+        self.race_frames = 0
+
+    @property
+    def cc_label(self) -> str:
+        """Nom de la cylindrée choisie, par exemple '100cc'."""
+        return CC_MODES[self.cc_index][0]
+
+    @property
+    def car_acceleration(self) -> float:
+        """Accélération des voitures selon la cylindrée choisie."""
+        return CAR_ACCELERATION * CC_MODES[self.cc_index][1]
+
+    @property
+    def race_time(self) -> float:
+        """Temps de course en secondes."""
+        return self.race_frames / FPS
+
+    def set_color(self, player: int, index: int) -> None:
+        """Donne à un joueur la couleur numéro index, sauf si l'autre joueur l'a déjà."""
+        other = 2 if player == 1 else 1
+        if CAR_COLORS[index] != self.car_colors[other]:
+            self.car_colors[player] = CAR_COLORS[index]
+
+    def change_color(self, player: int, direction: int) -> None:
+        """Passe à la couleur suivante (1) ou précédente (-1) en sautant celle de l'autre joueur."""
+        other = 2 if player == 1 else 1
+        index = CAR_COLORS.index(self.car_colors[player])
+        for _ in range(len(CAR_COLORS)):
+            index = (index + direction) % len(CAR_COLORS)
+            if CAR_COLORS[index] != self.car_colors[other]:
+                self.car_colors[player] = CAR_COLORS[index]
+                return
+
+    def change_cc(self, direction: int) -> None:
+        """Passe à la cylindrée suivante (1) ou précédente (-1)."""
+        self.cc_index = (self.cc_index + direction) % len(CC_MODES)
 
     def change_circuit(self, direction: int) -> None:
         """Déplace la sélection et revient au début après le dernier circuit."""
@@ -39,6 +97,7 @@ class GameModel:
                                     self.circuit.lap_count)
         # On remplace aussi les anciennes voitures pour repartir à vitesse nulle.
         self.cars = {}
+        self.race_frames = 0
         for player, (col, row) in self.circuit.start_positions.items():
             self.spawn_car(player, col, row)
 
@@ -55,7 +114,9 @@ class GameModel:
         """
         # Le numéro du joueur sert de clé pour retrouver la bonne voiture.
         # Car transforme la colonne et la ligne en une position au centre de la case.
-        self.cars[player] = Car(col, row, PLAYER_COLORS[player])
+        # La couleur et l'accélération viennent des choix faits dans le menu.
+        self.cars[player] = Car(col, row, self.car_colors[player],
+                                self.car_acceleration)
 
     def update(self) -> None:
         """Applique les terrains et les règles de course à chaque voiture."""
@@ -65,6 +126,8 @@ class GameModel:
         # Course finie : les voitures ne bougent plus
         if self.race.winner is not None:
             return
+        # Le chronomètre avance d'une image tant que la course n'est pas gagnée.
+        self.race_frames += 1
         for player, car in self.cars.items():
             # items fournit à la fois le numéro du joueur et son objet Car.
             # Case sous le centre de la voiture (None si hors de la carte)
