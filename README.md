@@ -85,16 +85,7 @@ Le nombre de tours est conservé dans `circuit.lap_count`, initialisé à partir
 
 ## Déclaration d'utilisation de l'IA
 
-Une IA a été utilisée pour expliquer le sujet, proposer la conception et écrire
-le code du premier circuit, de ses deux positions de départ, des checkpoints,
-de leur suivi et de leur affichage. Elle a aussi aidé à ajouter le deuxième
-circuit, son menu de sélection et les vérifications de course.
-Elle a aussi aidé à rédiger les docstrings et cette documentation, et à vérifier
-le changement et corriger la séparation entre modèle et affichage.
-Les commentaires du code ont ensuite été détaillés en français simple pour
-expliquer les étapes de la course, les dictionnaires, les circuits et la physique.
-Cette passe de documentation a été vérifiée sans changement des instructions du jeu.
-Aucun diagramme UML n'a été généré pour cette étape.
+Adam Boukeroui (Jacklanys) a utilisé Codex pour vérifier la cohérence avec le sujet, expliquer les consignes, proposer l’organisation du code et aider à écrire le premier circuit, les départs et la première gestion des checkpoints. L’outil a également aidé pour le deuxième circuit, le menu de sélection, les corrections, les tests, les commentaires, les docstrings et la documentation.
 
 Rami El Masri a utilisé Claude pour expliquer l'énoncé et des notions de physique,
 proposer et tester le code avant de l'intégrer, et aider à résoudre les conflits 
