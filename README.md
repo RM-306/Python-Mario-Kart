@@ -86,8 +86,8 @@ Git. Le code de départ fourni par l'enseignant reste la base commune du projet.
 | Membre | Travail réalisé dans cette version |
 | --- | --- |
 | Jacklanys / Adam Boukeroui | Premier circuit, positions de départ, première gestion des checkpoints, deuxième circuit et sélection, corrections d'intégration, tests, commentaires et documentation |
-| Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, compte à rebours | image de fond du menu. 
-| Sharuk Mouhamadimame / sharukmhdm  | interface | couleurs | cylindrée | HUD |
+| Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, compte à rebours, image de fond du menu. 
+| Sharuk Mouhamadimame / sharukmhdm  | interface, couleurs, cylindrée, HUD |
 
 ### Contributions détaillées de Jacklanys
 
