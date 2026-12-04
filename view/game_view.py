@@ -1,4 +1,5 @@
 import math
+import os
 import pygame
 from constants import (
     WINDOW_WIDTH, WINDOW_HEIGHT, TILE_SIZE,
@@ -15,8 +16,8 @@ from model.circuit import Tile
 # Ces fonctions sont utilisées par la vue pour dessiner ET par le contrôleur pour les clics :
 # les deux restent donc toujours alignés.
 CENTER_X = WINDOW_WIDTH // 2
-COLOR_ROW_Y = {1: 185, 2: 270}
-CC_ROW_Y = 345
+COLOR_ROW_Y = {1: 290, 2: 360}
+CC_ROW_Y = 430
 
 
 def color_rects(player: int) -> list[pygame.Rect]:
@@ -39,8 +40,8 @@ def cc_rects() -> list[pygame.Rect]:
 
 def menu_button_rects() -> tuple[pygame.Rect, pygame.Rect]:
     """Boutons JOUER et QUITTER du menu."""
-    play = pygame.Rect(CENTER_X - 170, 455 - 28, 340, 56)
-    quit_ = pygame.Rect(CENTER_X - 170, 530 - 28, 340, 56)
+    play = pygame.Rect(CENTER_X - 170, 515 - 28, 340, 56)
+    quit_ = pygame.Rect(CENTER_X - 170, 585 - 28, 340, 56)
     return play, quit_
 
 
@@ -69,6 +70,12 @@ class GameView:
         self.font_countdown = pygame.font.SysFont("Arial", 96, bold=True)
         # Vitesse maximale en 100cc sur route (environ 4,7 px/image) : elle vaut 180 km/h.
         self.reference_speed = CAR_ACCELERATION / CAR_AIR_FRICTION
+        # Image de fond des menus, chargée une seule fois et mise à la taille de la fenêtre
+        path = os.path.join(os.path.dirname(__file__), "..", "assets",
+                            "menu_background.jpg")
+        image = pygame.image.load(path).convert()
+        self.background = pygame.transform.smoothscale(
+            image, (WINDOW_WIDTH, WINDOW_HEIGHT))
 
     def draw(self, model: GameModel) -> None:
         """Dessine l'écran correspondant à l'état courant du jeu."""
@@ -88,23 +95,11 @@ class GameView:
         cx = CENTER_X
         mouse_pos = pygame.mouse.get_pos()
 
-        # 1. Motif damier en haut et en bas de l'écran
-        checker = 32
-        for row in range(2):
-            for col in range(WINDOW_WIDTH // checker + 1):
-                if (row + col) % 2 == 0:
-                    pygame.draw.rect(self.screen, COLOR_PANEL,
-                                     (col * checker, row * checker, checker, checker))
-                    pygame.draw.rect(self.screen, COLOR_PANEL_BORDER,
-                                     (col * checker, WINDOW_HEIGHT - (row + 1) * checker,
-                                      checker, checker))
+        # 1. Image de fond (elle contient déjà le titre du jeu)
+        self.screen.blit(self.background, (0, 0))
 
-        # 2. Titre avec une ombre
-        title = "MARIO KART 2D"
-        shadow = self.font_title.render(title, True, (10, 10, 18))
-        title_surf = self.font_title.render(title, True, COLOR_ACCENT)
-        self.screen.blit(shadow, shadow.get_rect(center=(cx + 4, 104)))
-        self.screen.blit(title_surf, title_surf.get_rect(center=(cx, 100)))
+        # 2. Panneau sombre et transparent sous les réglages, pour qu'ils restent lisibles
+        self._draw_panel(pygame.Rect(cx - 410, 225, 820, 525))
 
         # 3. Choix de la couleur de chaque joueur
         for player in (1, 2):
@@ -156,9 +151,10 @@ class GameView:
                              COLOR_ACCENT if highlight else COLOR_PANEL_BORDER,
                              rect, 3 if highlight else 2, border_radius=12)
             if highlight:
-                arrow = self.font_menu.render("▶", True, COLOR_ACCENT)
-                self.screen.blit(arrow, arrow.get_rect(
-                    midleft=(rect.left + 18, rect.centery)))
+                # Petit triangle dessiné (la police Arial n'a pas le caractère ▶)
+                x, y = rect.left + 22, rect.centery
+                pygame.draw.polygon(self.screen, COLOR_ACCENT,
+                                    [(x, y - 9), (x + 14, y), (x, y + 9)])
             text = self.font_menu.render(label, True,
                                          COLOR_ACCENT if highlight else COLOR_TEXT)
             self.screen.blit(text, text.get_rect(center=rect.center))
@@ -176,8 +172,14 @@ class GameView:
     def _draw_circuit_selection(self, model: GameModel) -> None:
         """Affiche les circuits et met en évidence celui qui est sélectionné."""
         cx = WINDOW_WIDTH // 2
-        title = self.font.render("Choisir un circuit", True, COLOR_ACCENT)
-        self.screen.blit(title, title.get_rect(center=(cx, 160)))
+        # Image de fond assombrie par un voile noir transparent
+        self.screen.blit(self.background, (0, 0))
+        veil = pygame.Surface((WINDOW_WIDTH, WINDOW_HEIGHT), pygame.SRCALPHA)
+        veil.fill((0, 0, 0, 150))
+        self.screen.blit(veil, (0, 0))
+        title = self.font_menu.render("Choisir un circuit", True, COLOR_ACCENT)
+        # Sous la bannière du titre de l'image
+        self.screen.blit(title, title.get_rect(center=(cx, 245)))
         for index, name in enumerate(model.circuit_names):
             rect = circuit_rects(len(model.circuit_names))[index]
             color = COLOR_PANEL_BORDER
