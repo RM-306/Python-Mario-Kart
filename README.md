@@ -147,3 +147,6 @@ proposer et tester le code avant de l'intégrer, et aider à résoudre les confl
 Git entre les branches du groupe. Les valeurs des terrains ont été réglées en jouant.
 Les commits ont été faits à la main, une étape à la fois. L'image de fond du menu
 (`assets/menu_background.jpg`) a été générée par une IA de génération d'images.
+
+Sharuk Mouhamadimame a utilisé l'IA pour l'aider à concevoir l'interface.
+Le code a été relu et testé en jouant avant d'être intégré dans le projet.
