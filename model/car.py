@@ -12,8 +12,11 @@ class Car:
     """Garde la position et la vitesse d'une voiture, puis calcule son mouvement."""
 
     def __init__(self, start_col: int, start_row: int,
-                 color: tuple[int, int, int]):
+                 color: tuple[int, int, int],
+                 acceleration: float = CAR_ACCELERATION):
         """Place une voiture à l'arrêt au centre de sa case de départ."""
+        # Puissance du moteur : elle dépend de la cylindrée choisie dans le menu (50, 100 ou 150cc).
+        self.base_acceleration: float = acceleration
         # Une case fait TILE_SIZE pixels. La moitié ajoutée place la voiture au centre.
         self.x = start_col * TILE_SIZE + TILE_SIZE // 2
         self.y = start_row * TILE_SIZE + TILE_SIZE // 2
@@ -36,12 +39,12 @@ class Car:
     def accelerate(self) -> None:
         """Demande une accélération vers l'avant pour la prochaine mise à jour."""
         # On prépare une commande ; le déplacement sera calculé dans update_position.
-        self.acceleration = CAR_ACCELERATION
+        self.acceleration = self.base_acceleration
 
     def brake(self) -> None:
         """Demande une accélération vers l'arrière : freine puis permet de reculer."""
         # Si la voiture avance, cette force la ralentit. Si on insiste, elle repart en arrière.
-        self.acceleration = -CAR_ACCELERATION
+        self.acceleration = -self.base_acceleration
 
     def turn_left(self) -> None:
         """Tourne à gauche, diminue l'angle de steering."""

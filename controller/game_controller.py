@@ -5,7 +5,9 @@ from constants import (
     GameState
 )
 from model.game_model import GameModel
-from view.game_view import GameView
+from view.game_view import (
+    GameView, color_rects, cc_rects, menu_button_rects, circuit_rects
+)
 from controller.input_handler import InputHandler
 
 
@@ -44,6 +46,44 @@ class GameController:
             elif event.type == pygame.KEYDOWN:
                 self.handle_keydown(event.key)
 
+            elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
+                # Seul le clic gauche est utilisé, uniquement dans les menus.
+                self.handle_mouse_click(event.pos)
+
+    def handle_mouse_click(self, pos: tuple[int, int]) -> None:
+        """Traite un clic de souris selon l'écran actuellement ouvert."""
+        state = self.model.state
+        if state == GameState.MENU:
+            self.handle_menu_click(pos)
+        elif state == GameState.CIRCUIT_SELECTION:
+            self.handle_circuit_click(pos)
+
+    def handle_menu_click(self, pos: tuple[int, int]) -> None:
+        """Choisit une couleur ou une cylindrée, ou clique sur JOUER / QUITTER."""
+        for player in (1, 2):
+            for index, rect in enumerate(color_rects(player)):
+                if rect.collidepoint(pos):
+                    self.model.set_color(player, index)
+                    return
+        for index, rect in enumerate(cc_rects()):
+            if rect.collidepoint(pos):
+                self.model.cc_index = index
+                return
+        play, quit_ = menu_button_rects()
+        if play.collidepoint(pos):
+            self.model.state = GameState.CIRCUIT_SELECTION
+        elif quit_.collidepoint(pos):
+            self.quit()
+
+    def handle_circuit_click(self, pos: tuple[int, int]) -> None:
+        """Un clic sur un circuit le sélectionne et lance la course."""
+        for index, rect in enumerate(circuit_rects(len(self.model.circuit_names))):
+            if rect.collidepoint(pos):
+                self.model.selected_circuit = index
+                self.model.load_circuit()
+                self.model.state = GameState.RACING
+                return
+
     def handle_keydown(self, key: int) -> None:
         """Choisit quoi faire avec une touche selon l'écran actuellement ouvert."""
         # Entrée n'a pas le même rôle au menu, dans la sélection et après une victoire.
@@ -57,11 +97,24 @@ class GameController:
             self.handle_racing_key(key)
 
     def handle_menu_key(self, key: int) -> None:
-        """Ouvre le choix du circuit avec Entrée, ou quitte avec Échap."""
+        """Règle les couleurs et la cylindrée, ouvre le choix du circuit ou quitte."""
         if key == pygame.K_RETURN:
             self.model.state = GameState.CIRCUIT_SELECTION
         elif key == pygame.K_ESCAPE:
             self.quit()
+        # Les touches du menu reprennent celles de la course : ZQSD pour J1, flèches pour J2.
+        elif key in (pygame.K_q, pygame.K_a):
+            self.model.change_color(1, -1)
+        elif key == pygame.K_d:
+            self.model.change_color(1, 1)
+        elif key == pygame.K_LEFT:
+            self.model.change_color(2, -1)
+        elif key == pygame.K_RIGHT:
+            self.model.change_color(2, 1)
+        elif key in (pygame.K_UP, pygame.K_z, pygame.K_w):
+            self.model.change_cc(-1)
+        elif key in (pygame.K_DOWN, pygame.K_s):
+            self.model.change_cc(1)
 
     def handle_circuit_key(self, key: int) -> None:
         """Permet de choisir un circuit, de lancer la course ou de revenir au menu."""
@@ -77,14 +130,12 @@ class GameController:
             self.model.state = GameState.MENU
 
     def handle_racing_key(self, key: int) -> None:
-        """Une fois la course gagnée : Entrée rejoue, Échap revient au menu."""
-        if self.model.race is None or self.model.race.winner is None:
-            # Ces commandes de fin de course sont ignorées pendant une course en cours.
-            return
-        if key == pygame.K_RETURN:
-            self.model.load_circuit()
-        elif key == pygame.K_ESCAPE:
+        """Échap revient au menu à tout moment ; Entrée rejoue une fois la course gagnée."""
+        if key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU
+        elif key == pygame.K_RETURN:
+            if self.model.race is not None and self.model.race.winner is not None:
+                self.model.load_circuit()
 
     def update(self) -> None:
         """Transmet les commandes de chaque joueur puis fait avancer le modèle."""
