@@ -34,7 +34,7 @@ class CheckpointTests(unittest.TestCase):
                         counts[tile.checkpoint_id] += 1
                     if tile.is_finish:
                         finish += 1
-        self.assertEqual(counts, {1: 1, 2: 2, 3: 2})
+        self.assertEqual(counts, {1: 2, 2: 2, 3: 2})
         self.assertEqual(finish, 2)
 
     def test_checkpoints_count_only_in_order(self):

@@ -65,45 +65,51 @@ class Circuit:
         return self.rows * TILE_SIZE
 
 
-# Plan du premier circuit : 16 colonnes x 12 lignes, une lettre par case
+# Plans des circuits : 16 colonnes x 12 lignes, une lettre par case
 # R route, G herbe, I glace, D terre, V vide, P boost,
 # 1 et 2 départs des joueurs, A B C checkpoints 1, 2 et 3,
 # F ligne d'arrivée (sur la route)
+# Les pistes restent entre les lignes 2 et 9 : les lignes 0-1 et 10-11 sont
+# en partie cachées par les panneaux d'affichage (joueurs, vitesse).
+
+# Circuit technique : un boost avant un virage serré, une épingle en glace
+# au-dessus d'un trou, et une portion de terre avant la dernière ligne droite.
 CIRCUIT_1 = [
     "GGGGGGGGGGGGGGGG",
-    "GRRR1FIIIRPRRRGG",
+    "GGGGGGGGGGGGGGGG",
+    "GRRR1FRRRRPRRRGG",
     "GRRR2FRRRRPRRRGG",
-    "GRRGGGGGGGGGGRGG",
-    "GRRGGGGGGGGGGRGG",
-    "GCCGGVVVVGGGGAGG",
-    "GRRGGVVVVGGGGRGG",
-    "GRRGGGGGGGGGGRGG",
-    "GRRGGGGGGGGGGRGG",
-    "GRRPRRDDDDRBRRGG",
-    "GRRPRRDDDDRBRRGG",
+    "GRRGVVVVVVVGRRGG",
+    "GCCGGIIIIIGGAAGG",
+    "GRRGGIIIIIGGRRGG",
+    "GRRGGIIVIIGGRRGG",
+    "GRRDDDDGRRBRRRGG",
+    "GRRDDDDGRRBRRRGG",
+    "GGGGGGGGGGGGGGGG",
     "GGGGGGGGGGGGGGGG",
 ]
 
-# Deuxième boucle, plus large, avec des zones de glace, de terre et des boosts.
+# Lac gelé : une piste de glace en escalier autour d'un grand trou.
+# Une glissade de trop, et c'est le retour au dernier checkpoint.
 CIRCUIT_2 = [
     "GGGGGGGGGGGGGGGG",
-    "GRRR1FRIIRPRRRRG",
-    "GRRR2FRIIRPRRRRG",
-    "GRRRGGGGGGGGRRRG",
-    "GRRRGGVVVVGGRRRG",
-    "GCCCGGVVVVGGRARG",
-    "GRRRGGVVVVGGRARG",
-    "GRRRGGGGGGGGRRRG",
-    "GRRRRRRDDDRRRRRG",
-    "GRRPRRRDDDBRRRRG",
-    "GRRPRRRDDDBRRRRG",
+    "GGGGGGGGGGGGGGGG",
+    "GRRR1FIIIRGGGGGG",
+    "GRRR2FIIIRGGGGGG",
+    "GRRVVVVVRRPRRRGG",
+    "GRRVVVVVRRPRRRGG",
+    "GCCVVVVVVVVVAAGG",
+    "GRRVVVVVVVVVRRGG",
+    "GRRIIIIBIIIIRRGG",
+    "GRRIIIIBIIIIRRGG",
+    "GGGGGGGGGGGGGGGG",
     "GGGGGGGGGGGGGGGG",
 ]
 
 # Chaque couple contient le nom affiché au menu et le plan utilisé pour construire la grille.
 CIRCUITS = [
-    ("Circuit original", CIRCUIT_1),
-    ("Grande boucle", CIRCUIT_2),
+    ("Grand Prix", CIRCUIT_1),
+    ("Lac gelé", CIRCUIT_2),
 ]
 
 # B est ici le deuxième checkpoint ; les boosts utilisent P, pour ne pas les confondre.

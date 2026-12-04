@@ -55,7 +55,7 @@ class CircuitSelectionTests(unittest.TestCase):
         self.start_second_circuit()
         model = self.game.model
         self.assertEqual(model.state, GameState.RACING)
-        self.assertEqual(model.circuit.name, "Grande boucle")
+        self.assertEqual(model.circuit.name, "Lac gelé")
         self.assertEqual(model.race.lap_count, model.circuit.lap_count)
         self.assertEqual(set(model.cars), {1, 2})
         for player, car in model.cars.items():
@@ -84,7 +84,7 @@ class CircuitSelectionTests(unittest.TestCase):
         """Le vide et les sorties conservent le checkpoint et annulent la vitesse."""
         self.start_second_circuit()
         model = self.game.model
-        checkpoint = model.circuit.get_tile(13, 5)
+        checkpoint = model.circuit.get_tile(13, 6)
         model.race.register_tile(1, checkpoint)
         for x, y in [(-1, 0), (6 * 64 + 32, 4 * 64 + 32)]:
             model.cars[1].x = x
@@ -92,7 +92,7 @@ class CircuitSelectionTests(unittest.TestCase):
             model.cars[1].vx = 5
             model.update()
             car = model.cars[1]
-            self.assertEqual((car.x, car.y), (13 * 64 + 32, 5 * 64 + 32))
+            self.assertEqual((car.x, car.y), (13 * 64 + 32, 6 * 64 + 32))
             self.assertEqual((car.vx, car.vy), (0, 0))
             self.assertEqual(model.race.passed_checkpoints[1], [1])
 
@@ -103,7 +103,7 @@ class CircuitSelectionTests(unittest.TestCase):
         model.race.laps[1] = model.race.lap_count - 1
         model.race.passed_checkpoints[1] = [1, 2, 3]
         model.cars[1].x = 5 * 64 + 32
-        model.cars[1].y = 1 * 64 + 32
+        model.cars[1].y = 2 * 64 + 32
         model.cars[1].vx = 2
         model.cars[2].vx = 3
         positions = [(car.x, car.y) for car in model.cars.values()]
@@ -112,7 +112,7 @@ class CircuitSelectionTests(unittest.TestCase):
         self.assertEqual([(car.x, car.y) for car in model.cars.values()], positions)
         self.game.render()
         self.game.handle_keydown(pygame.K_RETURN)
-        self.assertEqual(model.circuit.name, "Grande boucle")
+        self.assertEqual(model.circuit.name, "Lac gelé")
         self.assertIsNone(model.race.winner)
         self.assertEqual(model.race.laps, {1: 0, 2: 0})
         model.race.winner = 2
