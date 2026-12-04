@@ -51,6 +51,8 @@ class GameModel:
         self.countdown = 0
         # True quand la course est en pause (touche P)
         self.paused = False
+        # Orientation (en degrés) de chaque voiture à son dernier checkpoint
+        self.respawn_angles: dict[int, float] = {}
 
     @property
     def cc_label(self) -> str:
@@ -105,6 +107,8 @@ class GameModel:
         self.race_frames = 0
         for player, (col, row) in self.circuit.start_positions.items():
             self.spawn_car(player, col, row)
+            # Au départ, les voitures regardent vers la droite
+            self.respawn_angles[player] = 0.0
         self.paused = False
         self.start_countdown()
 
@@ -166,10 +170,18 @@ class GameModel:
             if tile is None or isinstance(tile, VoidTile):
                 col, row = self.race.last_checkpoint[player]
                 self.spawn_car(player, col, row)
+                # La voiture repart dans le sens où elle roulait au checkpoint
+                self.cars[player].angle = self.respawn_angles[player]
                 # continue passe au joueur suivant : la voiture recréée ne bouge pas encore.
                 continue
             # Les checkpoints, tours et victoire sont gérés par la classe de course.
+            previous_checkpoint = self.race.last_checkpoint[player]
             self.race.register_tile(player, tile)
+            if self.race.last_checkpoint[player] != previous_checkpoint:
+                # Nouveau checkpoint validé : on retient le sens de la voiture,
+                # arrondi au quart de tour le plus proche (0, 90, 180 ou 270°)
+                # pour qu'elle reparte bien droite même si elle dérapait.
+                self.respawn_angles[player] = round(car.angle / 90) * 90
             if self.race.winner is not None:
                 # break arrête cette boucle : on ne déplace plus personne après la victoire.
                 break

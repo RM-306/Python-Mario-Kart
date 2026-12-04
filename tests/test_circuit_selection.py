@@ -152,6 +152,24 @@ class CircuitSelectionTests(unittest.TestCase):
         self.game.handle_keydown(pygame.K_p)
         self.assertFalse(model.paused)
 
+    def test_respawn_faces_the_direction_of_the_last_checkpoint(self):
+        """Après une chute, la voiture repart dans le sens du dernier checkpoint."""
+        self.start_second_circuit()
+        model = self.game.model
+        car = model.cars[1]
+        # La voiture descend (angle proche de 90°) en passant sur C1, en (13, 6)
+        car.x, car.y = 13 * 64 + 32, 6 * 64 + 32
+        car.angle = 84
+        model.update()
+        self.assertEqual(model.respawn_angles[1], 90)
+        # Puis elle tombe dans le vide, en (6, 4)
+        model.cars[1].x, model.cars[1].y = 6 * 64 + 32, 4 * 64 + 32
+        model.update()
+        car = model.cars[1]
+        self.assertEqual((car.x, car.y), (13 * 64 + 32, 6 * 64 + 32))
+        self.assertEqual(car.angle, 90)
+        self.assertEqual((car.vx, car.vy), (0, 0))
+
     def test_controls_match_player_numbers_in_assignment(self):
         """J1 utilise ZQSD/WASD et J2 les flèches."""
         mappings = InputHandler().mappings
