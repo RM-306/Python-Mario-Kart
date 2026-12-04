@@ -191,8 +191,17 @@ class Car:
         """Crée l'image de la voiture, orientée vers la droite au départ."""
         # Une Surface est une petite image. SRCALPHA permet de garder un fond transparent.
         surf = pygame.Surface((CAR_HEIGHT, CAR_WIDTH), pygame.SRCALPHA)
-        pygame.draw.rect(surf, self.color, (0, 0, CAR_HEIGHT,
-                         CAR_WIDTH), border_radius=5)
+        # 4 roues noires, qui dépassent un peu en haut et en bas
+        for x in (7, CAR_HEIGHT - 19):
+            pygame.draw.rect(surf, (25, 25, 25), (x, 0, 12, 6), border_radius=2)
+            pygame.draw.rect(surf, (25, 25, 25), (x, CAR_WIDTH - 6, 12, 6),
+                             border_radius=2)
+        # Carrosserie de la couleur du joueur
+        pygame.draw.rect(surf, self.color, (1, 4, CAR_HEIGHT - 2, CAR_WIDTH - 8),
+                         border_radius=7)
+        # Pare-brise foncé à l'avant (à droite) : on voit dans quel sens roule la voiture
+        pygame.draw.rect(surf, (35, 35, 50), (CAR_HEIGHT - 18, 8, 7, CAR_WIDTH - 16),
+                         border_radius=2)
         return surf
 
     def get_rotated_sprite(self) -> tuple[pygame.Surface, pygame.Rect]:
