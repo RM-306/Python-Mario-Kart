@@ -141,11 +141,9 @@ Les commentaires du code ont ensuite été détaillés en français simple pour
 expliquer les étapes de la course, les dictionnaires, les circuits et la physique.
 Cette passe de documentation a été vérifiée sans changement des instructions du jeu.
 Aucun diagramme UML n'a été généré pour cette étape.
-Les autres usages de l'IA sont à compléter par le groupe. Chaque membre doit
-relire et comprendre le code avant de le présenter à l'oral.
 
 Rami El Masri a utilisé Claude pour expliquer l'énoncé et des notions de physique,
-tester le code avant de l'intégrer, et aider à résoudre les conflits Git entre les
-branches du groupe. Les valeurs des terrains ont été réglées en jouant. Les
-commits ont été faits à la main, une étape à la fois. L'image de fond du menu
+proposer et tester le code avant de l'intégrer, et aider à résoudre les conflits 
+Git entre les branches du groupe. Les valeurs des terrains ont été réglées en jouant.
+Les commits ont été faits à la main, une étape à la fois. L'image de fond du menu
 (`assets/menu_background.jpg`) a été générée par une IA de génération d'images.
