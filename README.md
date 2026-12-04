@@ -7,7 +7,7 @@ Modèle – Vue – Contrôleur.
 
 ## Installation
 
-Il faut Python 3.10 ou plus récent. Depuis le dossier du projet :
+Il faut Python 3.10 à 3.13. Depuis le dossier du projet :
 
 ```powershell
 python -m venv .venv
