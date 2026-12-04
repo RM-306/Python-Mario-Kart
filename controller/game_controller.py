@@ -130,9 +130,13 @@ class GameController:
             self.model.state = GameState.MENU
 
     def handle_racing_key(self, key: int) -> None:
-        """Échap revient au menu à tout moment ; Entrée rejoue une fois la course gagnée."""
+        """Échap revient au menu, P met en pause ou reprend, Entrée rejoue après la victoire."""
         if key == pygame.K_ESCAPE:
             self.model.state = GameState.MENU
+        elif key == pygame.K_p:
+            # Pas de pause une fois la course gagnée
+            if self.model.race is not None and self.model.race.winner is None:
+                self.model.paused = not self.model.paused
         elif key == pygame.K_RETURN:
             if self.model.race is not None and self.model.race.winner is not None:
                 self.model.load_circuit()

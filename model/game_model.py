@@ -1,4 +1,5 @@
-from constants import GameState, PLAYER_COLORS, CAR_ACCELERATION, FPS
+from constants import (GameState, PLAYER_COLORS, CAR_ACCELERATION, FPS,
+                       COUNTDOWN_SECONDS)
 from model.car import Car
 from model.circuit import Circuit, CIRCUITS, create_circuit
 from model.race_progress import RaceProgress
@@ -46,6 +47,10 @@ class GameModel:
         self.cc_index = 1  # 100cc par défaut
         # Nombre d'images écoulées depuis le début de la course (sert de chronomètre).
         self.race_frames = 0
+        # Frames restantes avant la fin du "GO !" (voir start_countdown)
+        self.countdown = 0
+        # True quand la course est en pause (touche P)
+        self.paused = False
 
     @property
     def cc_label(self) -> str:
@@ -100,6 +105,26 @@ class GameModel:
         self.race_frames = 0
         for player, (col, row) in self.circuit.start_positions.items():
             self.spawn_car(player, col, row)
+        self.paused = False
+        self.start_countdown()
+
+    def start_countdown(self) -> None:
+        """
+        Lance le compte à rebours : 3, 2, 1, puis "GO !" pendant une seconde.
+
+        Les voitures restent bloquées tant que countdown est supérieur à FPS,
+        c'est-à-dire pendant 3, 2, 1. Pendant le "GO !", elles peuvent partir.
+        """
+        self.countdown = (COUNTDOWN_SECONDS + 1) * FPS
+
+    def get_countdown_text(self) -> str:
+        """Renvoie "3", "2", "1", "GO !" ou "" quand le départ est passé."""
+        if self.countdown > FPS:
+            # 3 pendant la première seconde, puis 2, puis 1
+            return str((self.countdown - 1) // FPS)
+        if self.countdown > 0:
+            return "GO !"
+        return ""
 
     def spawn_car(self, player: int, col: int, row: int) -> None:
         """
@@ -123,8 +148,13 @@ class GameModel:
         if self.state != GameState.RACING or self.circuit is None:
             # Les voitures ne se déplacent pas dans les menus.
             return
-        # Course finie : les voitures ne bougent plus
-        if self.race.winner is not None:
+        # Course finie ou en pause : les voitures ne bougent plus
+        if self.race.winner is not None or self.paused:
+            return
+        if self.countdown > 0:
+            self.countdown -= 1
+        # Pendant 3, 2, 1 : les voitures attendent et le chronomètre ne tourne pas
+        if self.countdown > FPS:
             return
         # Le chronomètre avance d'une image tant que la course n'est pas gagnée.
         self.race_frames += 1
