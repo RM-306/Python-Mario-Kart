@@ -26,7 +26,7 @@ installer les dépendances avec `.venv/bin/python -m pip install -r requirements
 Sous Linux et macOS : `.venv/bin/python main.py`.
 Dans le menu, Entrée ouvre le choix du circuit et Échap quitte le programme.
 Dans la sélection, les flèches changent le circuit, Entrée lance la course et
-Échap revient au menu. Deux circuits sont disponibles : Circuit original et Grande boucle.
+Échap revient au menu. Deux circuits sont disponibles : Grand Prix et Lac gelé.
 
 | Action | Joueur 1 (rose) | Joueur 2 (bleu) |
 | --- | --- | --- |
@@ -35,6 +35,8 @@ Dans la sélection, les flèches changent le circuit, Entrée lance la course et
 | Tourner à gauche | Q ou A | Flèche gauche |
 | Tourner à droite | D | Flèche droite |
 
+Chaque course commence par un compte à rebours (3, 2, 1, GO !) : les voitures
+ne peuvent pas partir avant le GO. Pendant la course, P met en pause ou reprend.
 Après la victoire, Entrée relance le circuit choisi et Échap revient au menu.
 Fermer la fenêtre quitte le programme à tout moment.
 
@@ -84,8 +86,8 @@ Git. Le code de départ fourni par l'enseignant reste la base commune du projet.
 | Membre | Travail réalisé dans cette version |
 | --- | --- |
 | Jacklanys / Adam Boukeroui | Premier circuit, positions de départ, première gestion des checkpoints, deuxième circuit et sélection, corrections d'intégration, tests, commentaires et documentation |
-| Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, arrivée, tours, vainqueur et boosts |
-| Troisième membre | Contribution et tâches à renseigner par le groupe |
+| Rami El Masri / RM-306 | Physique des voitures, terrains et retour après chute, deuxième joueur, compte à rebours | image de fond du menu. 
+| Sharuk Mouhamadimame / sharukmhdm  | interface | couleurs | cylindrée | HUD |
 
 ### Contributions détaillées de Jacklanys
 
@@ -106,26 +108,6 @@ règles de tours du groupe. Les tours, le vainqueur, les boosts et la deuxième
 voiture étaient déjà présents lors de l'ajout du menu de sélection ; ces
 fonctionnalités ont été conservées et testées.
 
-### Suivi des tâches de Jacklanys
-
-- [x] Ajouter le premier circuit et les deux positions de départ.
-- [x] Ajouter la première gestion des checkpoints et du dernier point atteint.
-- [x] Ajouter un deuxième circuit et le choix du tracé dans le menu.
-- [x] Vérifier l'intégration avec les deux voitures, les terrains et les règles de course.
-- [x] Ajouter des tests sur les menus, les circuits, le retour après chute et la fin de course.
-- [x] Documenter le code, les commandes, les interfaces et l'assistance IA.
-- [ ] Faire une partie complète à deux sur chaque circuit avec le groupe.
-- [ ] Faire relire et intégrer la branche `selection-circuits` dans `main`.
-- [ ] Participer aux vérifications du rendu et préparer l'explication du code pour l'oral.
-
-Les tâches collectives restantes sont de confirmer les contributions de chacun,
-compléter la déclaration IA commune, vérifier que le dépôt est public et choisir
-le commit final à transmettre à l'enseignant avant le 4 décembre à 23 h 59.
-
-Chacun doit aussi comprendre les autres parties et participer au modèle.
-Pour cette version allégée, les objets, l'UML, l'héritage et l'abstraction sont
-facultatifs, conformément au dernier message de l'enseignant.
-
 ### Interfaces du premier circuit
 
 - `RoadTile(col, row, start_player, checkpoint_id)` est une case de route, éventuellement départ ou checkpoint.
@@ -145,19 +127,6 @@ les tours, puis détermine le vainqueur. `tile` peut être `None` hors carte.
 `race.laps[player]` contient les tours terminés et `race.winner` le vainqueur,
 ou `None` tant que la course continue. Les deux voitures sont reliées au suivi.
 
-### Planning proposé
-
-| Dates | Objectif |
-| --- | --- |
-| 26-27 novembre | Valider le premier circuit et la répartition des tâches |
-| 28-30 novembre | Intégrer deux joueurs, checkpoints, tours et terrains |
-| 1-2 décembre | Ajouter les boosts, le retour après une chute et le choix du circuit |
-| 3 décembre | Vérifier le jeu, la documentation et une installation propre |
-| 4 décembre | Choisir le commit de rendu et envoyer son lien avant 23 h 59 |
-
-Avant de travailler, récupérer les changements distants avec `git pull` sur une
-branche de travail propre et suivie. Faire un commit par étape cohérente vérifiée,
-avec un message précis, puis publier sa branche et faire relire les changements.
 
 ## Déclaration d'utilisation de l'IA
 
