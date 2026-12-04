@@ -55,7 +55,8 @@ Chaque type de case est une classe (`RoadTile`, `GrassTile`, `IceTile`,
 `DirtTile`, `VoidTile`) qui dessine son sprite et porte ses effets sur la
 voiture : traction, seuil de dérapage et frottement pendant le dérapage.
 Le vide et l'extérieur de la carte ramènent la voiture, arrêtée, au dernier
-checkpoint atteint, ou au départ si elle n'a pas encore validé de checkpoint.
+checkpoint atteint, ou au départ si elle n'a pas encore validé de checkpoint. 
+Elle repart tournée dans le sens où elle roulait.
 Les cases orange de boost poussent la voiture vers l'avant.
 
 Trois checkpoints sont affichés sous les noms C1, C2 et C3. Plusieurs cases
@@ -142,3 +143,9 @@ Cette passe de documentation a été vérifiée sans changement des instructions
 Aucun diagramme UML n'a été généré pour cette étape.
 Les autres usages de l'IA sont à compléter par le groupe. Chaque membre doit
 relire et comprendre le code avant de le présenter à l'oral.
+
+Rami El Masri a utilisé Claude pour expliquer l'énoncé et des notions de physique,
+tester le code avant de l'intégrer, et aider à résoudre les conflits Git entre les
+branches du groupe. Les valeurs des terrains ont été réglées en jouant. Les
+commits ont été faits à la main, une étape à la fois. L'image de fond du menu
+(`assets/menu_background.jpg`) a été générée par une IA de génération d'images.
