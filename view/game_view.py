@@ -66,6 +66,7 @@ class GameView:
         self.font_hud_big = pygame.font.SysFont("Arial", 32, bold=True)
         self.font_hud = pygame.font.SysFont("Arial", 18, bold=True)
         self.font_small = pygame.font.SysFont("Arial", 15)
+        self.font_countdown = pygame.font.SysFont("Arial", 96, bold=True)
         # Vitesse maximale en 100cc sur route (environ 4,7 px/image) : elle vaut 180 km/h.
         self.reference_speed = CAR_ACCELERATION / CAR_AIR_FRICTION
 
@@ -212,9 +213,32 @@ class GameView:
         if model.race is not None:
             self._draw_hud(model)
 
+        # Compte à rebours en gros au centre de l'écran
+        countdown = model.get_countdown_text()
+        if countdown:
+            text = self.font_countdown.render(countdown, True, COLOR_ACCENT)
+            self.screen.blit(text, text.get_rect(
+                center=(WINDOW_WIDTH // 2, WINDOW_HEIGHT // 2)))
+
         if model.race is not None and model.race.winner is not None:
             # Le panneau est dessiné en dernier pour rester visible au-dessus de la piste.
             self._draw_winner(model.race.winner)
+        elif model.paused:
+            self._draw_pause()
+
+    def _draw_pause(self) -> None:
+        """Affiche le panneau de pause et ses touches."""
+        cx = WINDOW_WIDTH // 2
+        cy = WINDOW_HEIGHT // 2
+        panel = pygame.Rect(cx - 220, cy - 70, 440, 140)
+        pygame.draw.rect(self.screen, COLOR_PANEL, panel, border_radius=8)
+        pygame.draw.rect(self.screen, COLOR_PANEL_BORDER, panel, 3,
+                         border_radius=8)
+        title = self.font.render("PAUSE", True, COLOR_ACCENT)
+        self.screen.blit(title, title.get_rect(center=(cx, cy - 25)))
+        hint = self.marker_font.render(
+            "P : reprendre    Échap : menu", True, COLOR_TEXT)
+        self.screen.blit(hint, hint.get_rect(center=(cx, cy + 25)))
 
     def _draw_panel(self, rect: pygame.Rect) -> None:
         """Dessine un panneau semi-transparent avec une bordure."""
@@ -280,10 +304,10 @@ class GameView:
                 pygame.draw.rect(self.screen, car_color if ratio > 0.85 else COLOR_ACCENT,
                                  fill, border_radius=5)
 
-        # Rappel de la touche pour revenir au menu
-        esc = pygame.Rect(CENTER_X - 70, WINDOW_HEIGHT - 50, 140, 34)
+        # Rappel des touches pour la pause et le retour au menu
+        esc = pygame.Rect(CENTER_X - 110, WINDOW_HEIGHT - 50, 220, 34)
         self._draw_panel(esc)
-        hint = self.font_small.render("[ÉCHAP] Menu", True, COLOR_TEXT)
+        hint = self.font_small.render("[P] Pause    [ÉCHAP] Menu", True, COLOR_TEXT)
         self.screen.blit(hint, hint.get_rect(center=esc.center))
 
     def _draw_winner(self, winner: int) -> None:

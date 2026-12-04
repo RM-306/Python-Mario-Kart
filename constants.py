@@ -26,6 +26,7 @@ CAR_WHEELBASE = 40  # distance entre les roues avant et arrière
 
 
 RACE_LAPS = 3  # nombre de tours pour gagner
+COUNTDOWN_SECONDS = 3  # compte à rebours avant le départ
 
 
 class GameState:

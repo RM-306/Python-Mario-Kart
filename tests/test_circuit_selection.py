@@ -30,6 +30,8 @@ class CircuitSelectionTests(unittest.TestCase):
         self.game.handle_keydown(pygame.K_RETURN)
         self.game.handle_keydown(pygame.K_DOWN)
         self.game.handle_keydown(pygame.K_RETURN)
+        # On saute le compte à rebours pour tester directement la course
+        self.game.model.countdown = 0
 
     def test_enter_opens_selection_and_escape_returns_to_menu(self):
         """Entrée ouvre la sélection sans démarrer la course."""
@@ -116,6 +118,39 @@ class CircuitSelectionTests(unittest.TestCase):
         model.race.winner = 2
         self.game.handle_keydown(pygame.K_ESCAPE)
         self.assertEqual(model.state, GameState.MENU)
+
+    def test_countdown_blocks_cars_then_go(self):
+        """Les voitures attendent pendant 3, 2, 1 puis partent au GO."""
+        self.game.handle_keydown(pygame.K_RETURN)
+        self.game.handle_keydown(pygame.K_RETURN)
+        model = self.game.model
+        self.assertEqual(model.get_countdown_text(), "3")
+        start_x = model.cars[1].x
+        # 3 secondes moins une frame : on est encore sur le 1
+        for _ in range(3 * 60 - 1):
+            model.cars[1].accelerate()
+            model.update()
+        self.assertEqual(model.cars[1].x, start_x)
+        self.assertEqual(model.get_countdown_text(), "1")
+        self.assertEqual(model.race_frames, 0)
+        # Frame suivante : GO, la voiture part
+        model.cars[1].accelerate()
+        model.update()
+        self.assertEqual(model.get_countdown_text(), "GO !")
+        self.assertGreater(model.cars[1].x, start_x)
+
+    def test_pause_freezes_cars(self):
+        """P met la course en pause puis la reprend."""
+        self.start_second_circuit()
+        model = self.game.model
+        self.game.handle_keydown(pygame.K_p)
+        x = model.cars[1].x
+        model.cars[1].accelerate()
+        model.update()
+        self.assertTrue(model.paused)
+        self.assertEqual(model.cars[1].x, x)
+        self.game.handle_keydown(pygame.K_p)
+        self.assertFalse(model.paused)
 
     def test_controls_match_player_numbers_in_assignment(self):
         """J1 utilise ZQSD/WASD et J2 les flèches."""
